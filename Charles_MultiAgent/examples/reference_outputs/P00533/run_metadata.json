@@ -1,0 +1,15 @@
+{
+  "accession": "P00533",
+  "question": "Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.",
+  "input_file": "gene_summaries/chunk_011/run_1/P00533_stitched.json",
+  "input_sha256": "e8bf34b16b26f46d5812171e9e5a1885293f8b917c14342e3dfc0aa8e896b943",
+  "provider": "institutional",
+  "model": "gpt-4.1-mini",
+  "azure_deployment": null,
+  "azure_api_version": "2024-08-01-preview",
+  "execution_date": "2026-12-01",
+  "elapsed_seconds": 64.5,
+  "python_version": "3.13.1",
+  "platform": "Darwin arm64",
+  "critique_validation": "passed"
+}

@@ -1,0 +1,4 @@
+primaryAccession,isoforms,canonicalIsoform,recommendedProteinName,otherAccession,primaryGeneName
+P00533,P00533-1|P00533-2|P00533-3|P00533-4,P00533-1,Epidermal growth factor receptor,O00688|O00732|P06268|Q14225|Q68GS5|Q92795|Q9BZS2|Q9GZX1|Q9H2C9|Q9H3C9|Q9UMD7|Q9UMD8|Q9UMG5,EGFR
+O75874,,,Isocitrate dehydrogenase [NADP] cytoplasmic,Q567U4|Q6FHQ6|Q7Z3V0|Q93090|Q9NTJ9|Q9UKW8,IDH1
+Q02750,Q02750-1|Q02750-2,Q02750-1,Dual specificity mitogen-activated protein kinase kinase 1,,MAP2K1

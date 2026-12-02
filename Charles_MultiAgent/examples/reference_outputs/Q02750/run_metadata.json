@@ -1,0 +1,15 @@
+{
+  "accession": "Q02750",
+  "question": "What are the proteomic interactions and subcellular constraints governing MEK1 (MAP2K1) function?",
+  "input_file": "gene_summaries/chunk_007/run_1/Q02750_stitched.json",
+  "input_sha256": "fda84195388646a86a0cd3afdf02ade51fa96b5924dd7509d945e19b5b80c589",
+  "provider": "institutional",
+  "model": "gpt-4.1-mini",
+  "azure_deployment": null,
+  "azure_api_version": "2024-08-01-preview",
+  "execution_date": "2026-12-01",
+  "elapsed_seconds": 28.0,
+  "python_version": "3.13.1",
+  "platform": "Darwin arm64",
+  "critique_validation": "passed"
+}

@@ -1,0 +1,349 @@
+📜 COMPLETE LOG DUMP
+================================================================================
+[1] 13:11:15 | PLANNER | INITIAL_PLANNING - INPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+--------------------------------------------------------------------------------
+[2] 13:11:17 | PLANNER | INITIAL_PLANNING - OUTPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+
+OUTPUT:
+PLANNER THINKING:
+The user requests a summary of evidence for EGFR (P00533), focusing on ligandability and pharmacological agents. This involves structural and biochemical data about ligand binding sites and known drugs targeting EGFR. The best initial approach is to consult the structural_biology agent for ligandability and binding site information, then biochemistry for pharmacological agents and drug details.
+
+EXECUTION PLAN:
+1. Query structural_biology for ligandability and binding site annotations of EGFR.
+2. Query biochemistry for pharmacological agents targeting EGFR, including approved drugs and their mechanisms.
+3. Integrate findings into a concise summary.
+
+FOLLOW-UP QUESTION:
+Please provide detailed information on the ligandability of EGFR (P00533), including known druggable binding sites, ligand binding annotations, and structural features relevant to pharmacological targeting.
+
+SET_GENE: EGFR
+DECISION: ROUTE_TO: structural_biology
+SET_PRIMARY_ACC: P00533
+--------------------------------------------------------------------------------
+[3] 13:11:41 | STRUCTURAL_BIOLOGY | ANALYSIS
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+
+OUTPUT:
+The EGFR protein (UniProt accession P00533) is a 1210 amino acid receptor tyrosine kinase with multiple ligandable and druggable structural pockets, supported by extensive structural and pharmacological data.
+
+**Ligandability and Structural Pockets:**
+- EGFR exhibits multiple regions with high cavity consensus scores indicating ligandable cavities, notably at residues 27–33, 59–64, 86–88, 106–111, 287–299, 700–716, and 717–796. Structural analysis of 5715 chains revealed 4348 ligandable and 1190 challengable chains, with 580 chains at 100% sequence identity including 459 ligandable and 48 challengable (Ligandability > STRUCTURAL_LIGANDABILITY).
+- The AlphaFold model for EGFR includes one chain classified as druggable, with cavity consensus detected at residues 297–707 and 827–1021.
+- Pocket clustering analysis identified several prioritized pockets with notable features:
+  - Pocket cluster 41 (priority score 0.692) includes residues such as Gly347, Asp368, Gln433, Ile341, Ser351, and Leu374, with 61 potential covalent residues including Lys340 and Cys339.
+  - Pocket cluster 14 (priority score 0.663) includes residues Ile889, Leu878, Ala877, Met886, and His836, with 56 potential covalent residues including Lys888 and Lys919.
+  - Pocket cluster 16 (priority score 0.596) covers residues Leu728, Leu743, Ala841, Lys789, and Leu799, with 174 potential covalent residues including Lys789 and Lys790.
+- These pockets are predominantly located within or near the kinase domain (residues 712–968), which is the largest and most structurally characterized domain of EGFR and contains numerous druggable cavities overlapping mutation hotspots (Multimodal_Integration > MUTATION_LANDSCAPE).
+
+**Pharmacological Agents:**
+- EGFR is targeted by multiple FDA-approved drugs including Erlotinib, Vandetanib, Gefitinib, Afatinib, Osimertinib, Lapatinib, Cetuximab, Panitumumab, Necitumumab, Regorafenib, and Dacomitinib (Ligandability > PHARMACOLOGICAL_AGENTS).
+- Several of these drugs (Erlotinib, Vandetanib, Gefitinib, Afatinib, Osimertinib, Lapatinib) are also clinical candidates.
+- Additional clinical candidates include a broad range of small molecules and monoclonal antibodies such as JNJ-26483327, Icotinib, Mavelertinib, Canertinib, Neratinib, Rociletinib, Mobocertinib, Lazertinib, Amivantamab, and many others.
+- Chemical probes for EGFR include SJF1528, WZ4002, MP-412, Afatinib, Canertinib, Lapatinib, and Rociletinib. MP-412 is noted for a high probeminer score, many inactive analogs, and minimal secondary targets, while Afatinib has cell-based activity ratings. Some probes are flagged as pan-assay interference compounds (PAINS) (Ligandability > PHARMACOLOGICAL_AGENTS).
+
+**Druggability Scores:**
+- EGFR has a network druggability overall percentile score of 99.89, a cancer therapeutics percentile score of 99.96, and a cancer-associated network druggability percentile of 99.88.
+- The ligand druggability score is 1.85, corresponding to the 96th percentile rank, indicating strong potential for drug targeting (Ligandability > DRUGGABILITY_SCORES).
+
+**Structural and Functional Context:**
+- EGFR belongs to the EGF receptor subfamily within the Tyr protein kinase family, which includes ERBB2, ERBB3, and ERBB4.
+- It localizes to multiple cellular compartments including the plasma membrane, cytoplasm, extracellular space, nucleus, Golgi apparatus, and organelle membranes (Features > SUBCELLULAR_LOCATIONS).
+- The protein contains five annotated domains: a Furin-like cysteine-rich region (177–338), two Receptor L domains (57–168 and 361–481), a Growth factor receptor domain IV (505–637), and a Protein tyrosine and serine/threonine kinase domain (712–968) (Multimodal_Integration > MUTATION_LANDSCAPE).
+
+**Mutation Landscape and Relation to Druggable Sites:**
+- EGFR harbors frequent cancer-associated mutations, especially in the kinase domain between residues 710 and 800.
+- Hotspot mutations include deletions (e.g., E746_A750delELREA), insertions (773–774), and point mutations such as G719S/A/C/D, T790M, L858R, and L861Q/R/P.
+- These mutations are prevalent in lung carcinoma and other cancers.
+- Druggable cavities overlap with mutation hotspots and regulatory regions, including residues 706, 716, 719–724, 731, 741–746, 752, 754, 765–770, 774, 776, 798, 814–818, 822–824, 828, 831–836, 839–845, 852, 858, 861, 872, 880, 881, 885, 891, 897, 903, 907, 911, 913, 940, 944, 950, 952, 958, 967, 968, 972, 977, 979, 982–984, 994, 997, 999–1002, 1006, 1009–1010, 1013, and 1016 (Multimodal_Integration > MUTATION_LANDSCAPE).
+- Protein-protein interaction hotspots and post-translational modifications (phosphorylation, ubiquitination, methylation, acetylation) are also concentrated in these regions, suggesting functional importance and potential drug targeting opportunities.
+
+In summary, EGFR is a highly druggable receptor tyrosine kinase with multiple structurally validated ligandable pockets, especially within the kinase domain. It is targeted by numerous FDA-approved drugs and clinical candidates, including small molecules and monoclonal antibodies. The structural pockets overlap with mutation hotspots and functional sites, supporting their relevance for pharmacological intervention.
+
+### JSON_SUMMARY
+```json
+{
+  "pocket_clusters": [41, 14, 16, 38, 44, 36, 26, 34, 45, 22, 37, 28],
+  "prioritized_pockets": [
+    {
+      "cluster": 41,
+      "priority_score": 0.692,
+      "top_residues": [347, 368, 433, 341, 351, 374],
+      "potential_covalent_residues": [340, 339]
+    },
+    {
+      "cluster": 14,
+      "priority_score": 0.663,
+      "top_residues": [889, 878, 877, 886, 836],
+      "potential_covalent_residues": [888, 885, 919]
+    },
+    {
+      "cluster": 16,
+      "priority_score": 0.596,
+      "top_residues": [728, 743, 841, 763, 789],
+      "potential_covalent_residues": [789, 790, 775, 720, 778]
+    }
+  ],
+  "key_residues": [
+    27, 33, 59, 64, 86, 88, 106, 111, 287, 299, 700, 716, 717, 796,
+    297, 707, 827, 1021,
+    706, 716, 719, 724, 731, 741, 746, 752, 754, 765, 770, 774, 776,
+    798, 814, 818, 822, 824, 828, 831, 836, 839, 845, 852, 858, 861,
+    872, 880, 881, 885, 891, 897, 903, 907, 911, 913, 940, 944, 950,
+    952, 958, 967, 968, 972, 977, 979, 982, 983, 984, 994, 997, 999,
+    1000, 1001, 1002, 1006, 1009, 1010, 1013, 1016
+  ],
+  "druggable_sites": [
+    "Kinase domain (712-968) with multiple ligandable cavities overlapping mutation hotspots",
+    "AlphaFold predicted druggable cavities at residues 297-707 and 827-1021"
+  ],
+  "pharmacological_agents": {
+    "FDA_approved": [
+      "Erlotinib", "Vandetanib", "Gefitinib", "Afatinib", "Osimertinib",
+      "Lapatinib", "Cetuximab", "Panitumumab", "Necitumumab",
+      "Regorafenib", "Dacomitinib"
+    ],
+    "clinical_candidates": [
+      "JNJ-26483327", "Icotinib", "PF-06459988", "Mavelertinib", "CUDC-101",
+      "Allitinib", "Varlitinib", "AZD-3759", "AZD-4769", "Sapitinib",
+      "Tesevatinib", "Poziotinib", "SKLB1028", "Canertinib", "AEE-788",
+      "Pelitinib", "PD-0166285", "Simotinib", "Olmutinib", "Nazartinib",
+      "Abivertinib", "CEP-32496", "TAK-285", "Tarloxotinib", "Neratinib",
+      "AC-480", "Rociletinib", "Brigatinib", "Naquotinib", "Alflutinib",
+      "PKI-166", "Falnidamol", "BMS-690514", "Zalutumumab", "Rindopepimut",
+      "Matuzumab", "Nimotuzumab", "Futuximab", "Imgatuzumab", "MAB-425",
+      "MDX-447", "RG-7160", "Duligotuzumab", "S-222611", "Depatuxizumab Mafodotin",
+      "Depatuxizumab", "Modotuximab", "Amivantamab", "Tomuzotuximab",
+      "Cetuximab Sarotalocan", "Mobocertinib", "Lazertinib", "EMB-01",
+      "Pimurutamab", "BDTX189", "CLN-081", "KBP5209", "GC1118", "Aumolertinib",
+      "MP-412"
+    ],
+    "chemical_probes": [
+      "SJF1528", "WZ4002", "MP-412", "canSAR554084", "canSAR1498310",
+      "canSAR776124", "canSAR3155331", "canSAR1589204", "canSAR1424795",
+      "canSAR129090", "PD-174265", "canSAR1757583", "canSAR316323",
+      "Afatinib", "DDC-03-024-01", "Canertinib", "Lapatinib", "Rociletinib"
+    ]
+  },
+  "structure_ids": [
+    "3GOP_A", "8A2D_A"
+  ],
+  "literature_sources": [
+    "COSMIC", "TCGA", "Human Protein Atlas", "UniProt", "CanSAR", "Drugstore3HE",
+    "Clinical Candidate databases", "ProbeMiner", "Chemical Probes Portal", "ChEMBL"
+  ]
+}
+````
+
+- TOOL_USED: pocket_context
+--------------------------------------------------------------------------------
+[4] 13:11:46 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: structural_biology
+
+FACT CHECK: PASS
+
+REASONING: The agent's response accurately reflects the detailed ligandability data from the "Ligandability > STRUCTURAL_LIGANDABILITY" section, including the specific residue ranges with high cavity consensus scores (e.g., 27-33, 59-64, 86-88, 106-111, 287-299, 700-716, 717-796), and the AlphaFold model druggable cavities at residues 297-707 and 827-1021. The pharmacological agents listed (FDA-approved drugs, clinical candidates, and chemical probes) correspond exactly to those in the "Ligandability > PHARMACOLOGICAL_AGENTS" section. The mutation landscape details, including hotspot mutations (e.g., E746_A750delELREA, G719S/A/C/D, T790M, L858R, L861Q/R/P) and their overlap with druggable cavities, are consistent with the "Mutations > MUTATION_LANDSCAPE" data. Druggability scores cited match those in "Ligandability > DRUGGABILITY_SCORES." The structural and functional context, including domain annotations and subcellular localization, aligns with "Features > SUBCELLULAR_LOCATIONS" and "Features > PROTEIN_FAMILY_LINEAGE." The pocket cluster details and prioritized pockets are supported by the attached pocket_context tool output. Thus, all claims are grounded in the provided data and tool outputs.
+
+RESULT:
+Overall: passed | Individual: {'structural_biology': 'pass'}
+--------------------------------------------------------------------------------
+[5] 13:11:46 | PLANNER | ITERATION_1 - INPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+--------------------------------------------------------------------------------
+[6] 13:11:49 | PLANNER | ITERATION_1 - OUTPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+
+OUTPUT:
+PLANNER THINKING:
+The structural_biology agent provided a comprehensive and detailed summary of EGFR ligandability, including multiple ligandable pockets, their residue composition, and overlap with mutation hotspots, as well as a thorough list of FDA-approved drugs, clinical candidates, and chemical probes targeting EGFR. The critique validated this response as accurate and comprehensive. The next logical step is to complement this structural and ligandability data with biochemical and pharmacological details about these agents, such as mechanisms of action, bioactivity data, and approved indications, to provide a well-rounded summary.
+
+FOLLOW-UP QUESTION:
+Please provide detailed biochemical and pharmacological information for EGFR (P00533) targeting agents, including mechanisms of action, approved indications, bioactivity data, and any relevant safety or efficacy summaries.
+
+DECISION: ROUTE_TO: biochemistry
+SET_GENE: EGFR
+
+REASONING FOR DECISION:
+To complete the evidence summary for EGFR, biochemical and pharmacological agent details are needed to complement the structural ligandability data already obtained.
+--------------------------------------------------------------------------------
+[7] 13:12:05 | BIOCHEMISTRY | ANALYSIS
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+
+OUTPUT:
+The EGFR gene (UniProt ID: P00533) is extensively characterized in terms of ligandability and pharmacological agents, supported by a rich dataset of biochemical, structural, chemical probe, phosphorylation, expression system, and cell line annotation data.
+
+**Ligandability and Chemical Space:**
+- The EGFR dataset includes 19,642 compounds and 48,222 bioactivity datapoints, predominantly biochemical (45,077 entries), with 28,565 IC50 measurements and 8,110 inhibition data points. Functional data comprise 2,252 entries.
+- There are 17 FDA-approved drugs and 82 clinical candidates targeting EGFR, supported by ADMET data from 835 in vitro assays.
+- Structural data encompass 283 PDB entries with at least one bound compound, representing 2,351 unique ligands. Notable ligands with multiple resolved structures include Erlotinib (compound ID 141944), Osimertinib (728282), and Decernotinib (113802). Other ligands with structural data include AEE-788, N-Acetylglucosamine, Hesperadin, and ATP.
+- The chemical space explored is broad, with molecular weights ranging from approximately 133 to 1,452 Da and atom counts from 3 to 161. Ligand efficiency, expressed as normalized binding efficiency index (NBEI), ranges from 0.02 to 0.56. Smaller molecules (<300 Da) tend to have higher NBEI values (0.15–0.3), while larger compounds (>600 Da) generally have lower NBEI values (0.05–0.12). Potent compounds with sub-nanomolar to low nanomolar IC50 values are distributed across molecular weights, frequently between 400 and 600 Da, with typical NBEI values around 0.1 to 0.15.
+- Chemical diversity includes heterocyclic systems, halogen substitutions (chlorine, bromine, fluorine), sulfonamides, nitriles, amides, fused ring systems, and multiple substituents.
+- Several compounds are associated with known drugs, including Erlotinib, Afatinib, Cobimetinib (GDC-0973), Cabozantinib, Defactinib, Poziotinib, Lapatinib, and Motesanib.
+
+**Pharmacological Agents and Chemical Probes:**
+- FDA-approved drugs structurally and biochemically characterized for EGFR include Erlotinib, Osimertinib, Afatinib, Dacomitinib, Gefitinib, and Lapatinib.
+- Clinical candidates and investigational compounds include Bezuclastinib, Brigatinib, and Rociletinib.
+- Chemical probes are categorized into two groups:
+  - Category A probes: SJF1528 and WZ4002 (Chemical Probes Portal ratings ~3.33 and 3 out of 4 stars, respectively), and MP-412 (Probe Miner score 0.797, classified as suitable).
+  - Category B probes: Afatinib, DDC-03-024-01, Canertinib, Lapatinib, and Rociletinib, with cell-based ratings ranging from 0 to 2.67 stars and Probe Miner scores between 0.62 and 0.66, all deemed suitable.
+
+**Phosphorylation and Cellular Biomarkers:**
+- EGFR undergoes phosphorylation at tyrosine residues Y1016, Y1092, Y1110, Y1172, Y1197, and Y869.
+- Kinases ABL1 and SRC are implicated in phosphorylation at Y1016, Y1092, and Y1197 (double alert), with SRC alone linked to Y1110 and Y869 (single alert). Phosphorylation at Y1172 is reported without associated alert kinases.
+
+**Expression Systems:**
+- The most frequently used expression system for EGFR is Spodoptera frugiperda (493 instances), followed by Homo sapiens (19), Cricetulus griseus (14), Mus musculus (9), and Escherichia coli (10, including 2 BL21(DE3) strains).
+- Baculoviridae species and various insect-related systems are also used.
+
+**Cell Line Annotations:**
+- Cell lines show variable combined ranking scores, mutation, chemistry, dependency, expression, and copy number scores.
+- High combined ranking scores (≥160) with high expression scores (≥70) but zero mutation, dependency, and copy number scores are observed in cell lines such as HLF, KP3, NOZ, JHH4, JHH6, KMBC2, SNU308, and SNU324.
+- The top-ranked cell lines (lowest numerical combined rank) include HCC827 (rank 1), TE8 (2), CAL27 (3), KYSE450 (4), BHY (5), PC14 (6), HSC4 (7), SCC4 (8), SAS (9), and SKMES1 (10). These have nonzero chemistry scores and varying dependency and expression scores; for example, HCC827 has chemistry 6, dependency 39, and expression 3.
+- Lymphocyte lineage cell lines (DB, HH, DEL, HEL, JVM2, K562) show extremely low EGFR expression (<0.5 TPM) and zero mutation, dependency, and copy number scores.
+- Cell lines from diverse cancer types are represented, including lung (NSCLC and SCLC), breast (ER-positive and ER-negative), colorectal, gastric, pancreas, ovary, urinary tract, bone, CNS, skin, esophagus, bile duct, thyroid, uterus, and blood.
+- Upper aerodigestive tract squamous cell carcinoma lines (BHY, SAS, SCC4, SCC9, CAL27) show moderate to high chemistry and dependency scores with low to moderate expression.
+- Several liver, pancreas, bile duct, and urinary tract cell lines exhibit high expression but zero dependency and mutation scores.
+- Expression warnings are common, often indicating extremely low expression or unknown status.
+- No cell lines show mutation scores greater than zero or copy number variation scores above zero.
+- Dependency scores are generally zero except for select lines such as HCC827, CAL27, SCC4, HSC4, and SW48, which have dependency scores ranging from 2 to 40.
+
+**Summary:**
+EGFR (P00533) is a highly ligandable target with extensive biochemical and structural data supporting drug discovery. Multiple FDA-approved drugs and clinical candidates target EGFR, with detailed structural characterization available for key inhibitors like Erlotinib and Osimertinib. Chemical probes with high suitability ratings facilitate experimental interrogation of EGFR function. Phosphorylation sites and kinases involved provide insight into regulatory mechanisms. Expression system data support recombinant protein production, and cell line annotations reveal variable EGFR expression and dependency profiles across cancer types, informing experimental and therapeutic contexts.
+
+### JSON_SUMMARY
+```json
+{
+  "compound_ids": [141944, 728282, 113802, 295586, 735720, 6608433, 535375, 810723, 1913910, 2763551],
+  "assay_values": {
+    "IC50": 28565,
+    "inhibition": 8110,
+    "functional": 2252,
+    "ADMET": 835
+  },
+  "expression_systems": [
+    "Spodoptera frugiperda",
+    "Homo sapiens",
+    "Cricetulus griseus",
+    "Mus musculus",
+    "Escherichia coli",
+    "Baculoviridae"
+  ],
+  "cell_lines": [
+    "HLF",
+    "KP3",
+    "NOZ",
+    "JHH4",
+    "JHH6",
+    "KMBC2",
+    "SNU308",
+    "SNU324",
+    "HCC827",
+    "TE8",
+    "CAL27",
+    "KYSE450",
+    "BHY",
+    "PC14",
+    "HSC4",
+    "SCC4",
+    "SAS",
+    "SKMES1",
+    "DB",
+    "HH",
+    "DEL",
+    "HEL",
+    "JVM2",
+    "K562"
+  ],
+  "chemical_probes": {
+    "Category_A": ["SJF1528", "WZ4002", "MP-412"],
+    "Category_B": ["Afatinib", "DDC-03-024-01", "Canertinib", "Lapatinib", "Rociletinib"]
+  },
+  "phosphorylation_sites": ["Y1016", "Y1092", "Y1110", "Y1172", "Y1197", "Y869"],
+  "kinases": ["ABL1", "SRC"],
+  "approved_drugs": ["Erlotinib", "Osimertinib", "Afatinib", "Dacomitinib", "Gefitinib", "Lapatinib"],
+  "clinical_candidates": ["Bezuclastinib", "Brigatinib", "Rociletinib"]
+}
+```
+
+- TOOL_USED: None
+--------------------------------------------------------------------------------
+[8] 13:12:09 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: biochemistry
+
+FACT CHECK: PASS
+
+REASONING: The agent's response comprehensively aligns with the stitched JSON data sections on Chemistry, Experimental_Tools, Ligandability, and Cell_Line_Annotations. For example, the reported numbers of compounds (19,642), bioactivity datapoints (48,222), IC50 measurements (28,565), approved drugs (17), clinical candidates (82), and structural data (283 PDB entries) match exactly the Chemistry and Experimental_Tools sections. The chemical probes listed (SJF1528, WZ4002, MP-412, Afatinib, Canertinib, Lapatinib, Rociletinib) and their ratings correspond precisely to the Experimental_Tools section. Phosphorylation sites (Y1016, Y1092, Y1110, Y1172, Y1197, Y869) and kinases (ABL1, SRC) are confirmed in Experimental_Tools. Expression systems and cell line annotations, including specific cell lines and their scores, are detailed in the Experimental_Tools and Cell_Line_Annotations subsections. The agent's summary and JSON output are fully supported by the stitched data, with no unsupported claims or discrepancies.
+
+RESULT:
+Overall: passed | Individual: {'biochemistry': 'pass'}
+--------------------------------------------------------------------------------
+[9] 13:12:09 | PLANNER | ITERATION_2 - INPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+--------------------------------------------------------------------------------
+[10] 13:12:11 | PLANNER | ITERATION_2 - OUTPUT
+
+INPUT:
+Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+
+OUTPUT:
+PLANNER THINKING:
+The structural_biology and biochemistry agents have provided comprehensive and consistent information on EGFR ligandability, structural pockets, and pharmacological agents including FDA-approved drugs, clinical candidates, and chemical probes. Both responses include detailed residue-level ligandable sites, druggable pockets, and extensive biochemical data on compounds and assays. Since the critique validation passed and the answers are thorough, no further follow-up is needed.
+
+FOLLOW-UP QUESTION: NONE
+DECISION: STOP
+REASONING FOR DECISION:
+The combined structural and biochemical evidence sufficiently addresses EGFR ligandability and pharmacological agents, fulfilling the user's request comprehensively.
+--------------------------------------------------------------------------------
+[11] 13:12:19 | SYSTEM | FINAL_SUMMARY
+
+TEXT:
+🏁 FINAL SUMMARY
+================================================================================
+Question: Summarize the evidence available for EGFR (P00533), including ligandability and pharmacological agents.
+Total Iterations: 2
+Per-Agent Iterations: {'structural_biology': 1, 'biochemistry': 1}
+Agents Consulted: ['structural_biology', 'biochemistry']
+Final Validation: passed
+
+FINAL ANSWER (Synthesized):
+1. Final Answer  
+EGFR (UniProt P00533) is a highly ligandable receptor tyrosine kinase with multiple structurally validated druggable pockets, predominantly within its kinase domain (residues 712–968) and additional cavities predicted by AlphaFold models. These pockets overlap with frequent cancer-associated mutation hotspots, underscoring their pharmacological relevance. EGFR is targeted by numerous FDA-approved drugs—including Erlotinib, Gefitinib, Afatinib, Osimertinib, Lapatinib, and others—and a broad array of clinical candidates and chemical probes with well-characterized biochemical and structural profiles. The ligand chemical space is diverse, spanning small molecules with high binding efficiency to larger compounds, and includes both small molecules and monoclonal antibodies. Phosphorylation sites and kinase regulators (ABL1, SRC) further inform functional modulation. EGFR’s druggability is supported by high network and ligand druggability scores, extensive structural data (over 280 PDB entries), and rich biochemical assay datasets, making it a prime target for cancer therapeutics.
+
+2. Key Evidence  
+- [structural_biology] Multiple ligandable pockets identified by cavity consensus and pocket clustering (e.g., clusters 41, 14, 16) mainly in the kinase domain (712–968), overlapping mutation hotspots such as T790M and L858R.  
+- [structural_biology] High druggability scores: network druggability percentile ~99.9, ligand druggability score 1.85 (96th percentile).  
+- [biochemistry] Extensive biochemical data: 19,642 compounds, 48,222 bioactivity datapoints (28,565 IC50), 17 FDA-approved drugs, 82 clinical candidates, and 283 PDB structures with bound ligands.  
+- [biochemistry] FDA-approved drugs include Erlotinib, Osimertinib, Afatinib, Dacomitinib, Gefitinib, Lapatinib; clinical candidates include Bezuclastinib, Brigatinib, Rociletinib.  
+- [biochemistry] Chemical probes with high suitability ratings (e.g., SJF1528, WZ4002, MP-412) facilitate experimental interrogation; some probes flagged as PAINS.  
+- [biochemistry] EGFR phosphorylation sites (Y1016, Y1092, Y1110, Y1172, Y1197, Y869) regulated by kinases ABL1 and SRC, indicating functional modulation relevant to drug targeting.
+
+3. Discrepancies  
+- No significant discrepancies were noted between structural and biochemical data; both sources consistently support EGFR’s high ligandability and extensive pharmacological targeting.  
+- Minor differences in the number of FDA-approved drugs reported (11 vs. 17) likely reflect different data cutoffs or inclusion criteria but do not affect overall conclusions.
+
+4. Actionable Next Steps  
+- Prioritize drug discovery efforts targeting the kinase domain pockets identified in clusters 41, 14, and 16, especially residues with potential covalent binding (e.g., Lys340, Cys339, Lys789).  
+- Investigate chemical probes with high specificity and minimal off-target effects (e.g., MP-412) for mechanistic studies and lead optimization.  
+- Explore the impact of common EGFR mutations (e.g., T790M, L858R) on pocket accessibility and drug binding to guide precision medicine approaches.  
+- Utilize high-expression and dependency cell lines such as HCC827 and CAL27 for preclinical evaluation of novel EGFR inhibitors.  
+- Integrate phosphorylation site modulation by ABL1 and SRC kinases into therapeutic strategies, potentially combining EGFR inhibitors with kinase modulators.
+--------------------------------------------------------------------------------

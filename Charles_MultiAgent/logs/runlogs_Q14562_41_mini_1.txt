@@ -1,0 +1,301 @@
+📜 COMPLETE LOG DUMP
+================================================================================
+[1] 11:52:12 | PLANNER | INITIAL_PLANNING - INPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+--------------------------------------------------------------------------------
+[2] 11:52:15 | PLANNER | INITIAL_PLANNING - OUTPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+PLANNER THINKING:
+The question asks about risks associated with targeting DHX8 for drug development, which involves understanding the gene's biological role, disease associations, mutation impact, ligandability, and potential side effects or challenges. To address this comprehensively, I should first gather clinical and disease relevance data (disease_clinical) to understand the mutation spectrum and clinical implications, then explore biochemical and structural data to assess ligandability and functional risks. Since the question is about risks, clinical and systems biology perspectives are crucial to identify potential adverse effects or pathway disruptions.
+
+EXECUTION PLAN:
+1. Set the gene context to DHX8.
+2. Query disease_clinical to understand mutation spectrum, disease associations, and clinical relevance of DHX8.
+3. Query biochemistry to assess ligandability, experimental tools, and biochemical risks.
+4. Query systems_biology to evaluate pathway involvement and potential systemic risks.
+5. Summarize findings to outline risks associated with pursuing DHX8 as a drug target.
+
+SET_GENE: DHX8
+DECISION: ROUTE_TO: disease_clinical
+--------------------------------------------------------------------------------
+[3] 11:52:26 | DISEASE_CLINICAL | ANALYSIS
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+Pursuing DHX8 as a drug target carries several risks based on the provided data:
+
+1. **Essentiality for Cell Viability**: DHX8 is essential for the viability of multiple cancer cell lines across diverse cancer types, as indicated by CRISPR knockout data from DepMap. CERES scores below zero, ranging approximately from -1.0 to below -2.0, demonstrate strong dependencies in leukemia, lymphoma, lung, and skin cancer cell lines (e.g., OCIAML2, SU-DHL-10, A549, A375). Targeting DHX8 could therefore have broad cytotoxic effects, potentially affecting normal cells or causing toxicity due to its essential role in cell survival ("DHX8 is essential for the survival of multiple cancer cell lines across diverse cancer types according to DepMap CRISPR data").
+
+2. **Broad Cancer Associations and Expression**: DHX8 shows molecular associations with a wide spectrum of cancers, including stomach, cervical, endometrial, female-specific, prostate, and mouth and oropharyngeal cancers, with elevated expression scores generally exceeding 10 in many cancers (e.g., 11.72 in stomach cancer, 11.66 in cervical cancer). This broad involvement suggests that inhibition could have widespread effects, complicating selective targeting and increasing the risk of off-target or systemic effects ("DHX8 exhibits molecular associations with multiple cancer types... TCGA data indicate elevated DHX8 expression across many cancers").
+
+3. **Mutation Landscape and Structural Complexity**: DHX8 contains multiple annotated domains with druggable cavities primarily in the helicase conserved C-terminal, HA2, and OB-fold domains. However, these regions also harbor numerous recurrent mutations (e.g., p.R365Q/W, p.P367S/L/F, p.E560Q, p.Q706*) and overlap with ligand-binding sites and post-translational modification sites. This complexity may pose challenges in drug design, as mutations could affect drug binding or lead to resistance, and targeting these domains might interfere with critical protein functions ("Several residues within these cavities overlap with mutation sites... Ligand interactions have been documented... Post-translational modifications identified in DHX8 include phosphorylation, ubiquitination, and methylation sites").
+
+4. **Lack of Existing Drugs or Clinical Candidates**: No FDA-approved drugs or clinical candidates targeting DHX8 have been reported for any cancer type, indicating that DHX8 is an unvalidated and potentially challenging target with unknown safety and efficacy profiles ("No FDA-approved drugs or clinical candidates targeting DHX8 are reported for any cancer type").
+
+In summary, the risks of targeting DHX8 include potential toxicity due to its essential role in cell viability, challenges in achieving selective targeting given its broad cancer associations and expression, structural and mutational complexity that may complicate drug development, and the absence of prior clinical validation.
+
+### JSON_SUMMARY
+```json
+{
+  "disease_names": ["stomach cancer", "cervical cancer", "endometrial cancer", "female cancers", "prostate cancer", "mouth and oropharyngeal cancer"],
+  "cancer_types": ["leukemia", "lymphoma", "lung cancer", "skin cancer", "pancreatic cancer", "eye cancer", "ovarian cancer", "soft tissue cancer", "brain tumour", "breast cancer", "bladder cancer", "liver cancer", "adrenal cancer"],
+  "multimodal_integration": ["S1 RNA binding domain", "helicase conserved C-terminal domain", "helicase associated domain (HA2)", "OB-fold domain"],
+  "ptms": ["phosphorylation", "ubiquitination", "methylation"],
+  "recurrent_variants": ["p.R365Q/W", "p.P367S/L/F", "p.R250W", "p.S456I", "p.P379L", "p.F419V", "p.E438A/K", "p.Q491H", "p.P502L", "p.P514S", "p.A516V", "p.E560Q", "p.Q706*", "p.R1079C", "p.F1111L", "p.P1021S", "p.R1197C/H"],
+  "biomarkers": ["elevated DHX8 expression scores in multiple cancers"],
+  "clinical_trials": [],
+  "literature_sources": []
+}
+```
+- TOOL_USED: None (used provided JSON only)
+--------------------------------------------------------------------------------
+[4] 11:52:28 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: disease_clinical
+
+FACT CHECK: PASS
+
+REASONING: The agent's claims about DHX8's essentiality for cell viability in multiple cancer cell lines with CERES scores below zero (e.g., leukemia, lymphoma, lung, skin cancers) are directly supported by the "Disease_Types" section, which details CRISPR knockout data from DepMap showing strong dependencies in these lines. The broad cancer associations and elevated expression scores (e.g., stomach cancer 11.72, cervical cancer 11.66) are also confirmed in the same section. The mutation landscape, domain annotations, recurrent mutations (e.g., p.R365Q/W, p.P367S/L/F, p.E560Q, p.Q706*), overlap with druggable cavities, ligand interactions, and post-translational modifications (phosphorylation, ubiquitination, methylation) are all detailed in the "Mutations" section. The absence of FDA-approved drugs or clinical candidates targeting DHX8 is confirmed in both "Disease_Types" and "Ligandability" sections. Thus, all major claims in the response are grounded in the provided data.
+
+RESULT:
+Overall: passed | Individual: {'disease_clinical': 'pass'}
+--------------------------------------------------------------------------------
+[5] 11:52:28 | PLANNER | ITERATION_1 - INPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+--------------------------------------------------------------------------------
+[6] 11:52:31 | PLANNER | ITERATION_1 - OUTPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+PLANNER THINKING:
+The disease_clinical data provides a solid foundation outlining key risks such as essentiality for cell viability, broad cancer associations, mutational complexity, and lack of existing drugs. However, to fully assess risks, biochemical and systems biology insights are needed to understand ligandability challenges, potential off-target effects, and pathway-level consequences of DHX8 inhibition. Integrating these perspectives will yield a more comprehensive risk profile.
+
+FOLLOW-UP QUESTION:
+What are the biochemical properties of DHX8 relevant to drug targeting, including ligandability, availability of experimental tools, and potential biochemical risks associated with inhibiting DHX8?
+
+DECISION: ROUTE_TO: biochemistry
+REASONING FOR DECISION:
+Biochemical data is necessary to complement clinical insights by evaluating druggability and functional risks at the molecular level for DHX8.
+--------------------------------------------------------------------------------
+[7] 11:52:44 | BIOCHEMISTRY | ANALYSIS
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+The risks associated with pursuing DHX8 as a drug target, based on the provided data, include the following:
+
+1. Lack of Clinical Candidates and Functional Data:
+- No clinical candidates or approved drugs targeting DHX8 have been documented ("No clinical candidates or approved drugs targeting DHX8 are documented").
+- There is no reported functional or ADMET (absorption, distribution, metabolism, excretion, and toxicity) data for DHX8 ("No functional or ADMET data are reported for DHX8").
+- Only four biochemical bioactivity measurements exist, all reporting fold change values, but no detailed biochemical or functional assay data are available beyond these ("No biochemical or functional assay data specific to DHX8 are reported beyond four fold change biochemical bioactivities associated with four compounds").
+
+2. Limited Chemical Space Exploration and Chemical Probes:
+- No chemical space exploration data or chemical probes related to DHX8 are available ("No data regarding the gene DHX8... was provided for analysis" and "No data regarding the gene DHX8... or related chemical probes was provided").
+- This limits the ability to rationally design or optimize small molecules targeting DHX8.
+
+3. Expression and Dependency Variability Across Cancer Cell Lines:
+- DHX8 shows highly variable dependency and expression profiles across a broad spectrum of cancer cell lines from multiple tissue origins and disease subtypes ("DHX8 exhibits diverse dependency and expression patterns across a broad spectrum of cancer cell lines from multiple tissue origins and disease subtypes").
+- Dependency scores range widely from 0 to 241, and expression scores vary from 0 to 28, indicating inconsistent target engagement potential depending on cancer type ("Dependency scores range from 0 to 241... Expression data is frequently reported as 0 or 28").
+- This heterogeneity complicates patient stratification and may reduce the likelihood of broad therapeutic efficacy.
+
+4. Absence of Mutation, Chemistry, and Copy Number Variability:
+- Mutation, chemistry, and copy number ranks are uniformly zero across all cell lines, suggesting a lack of genetic alterations or chemical tractability that could be exploited for targeted therapy ("Mutation and chemistry ranks are uniformly zero across all cell lines. Copy number data is also uniformly zero").
+- This may limit opportunities for precision medicine approaches targeting DHX8.
+
+5. Limited Structural and Ligand Data:
+- Although DHX8 is structurally characterized in complexes with ADP (PDB entries 6HYS and 6HYT), no other ligands or AlphaFold-predicted structures with bound compounds are available ("No AlphaFold-predicted structures with bound compounds are available for this protein").
+- Other ligands such as GDP, ANP, CDP, MPO, HEZ, and BTB are associated with different proteins, not DHX8, indicating limited ligand diversity for DHX8.
+
+6. Sparse Publication Record:
+- Only two publications are recorded in canSAR for DHX8, one from 2016 and one from 2024, indicating limited research focus and potentially limited understanding of the protein's biology and druggability ("Publication records for DHX8 in canSAR include one publication from 2016 and one from 2024").
+
+In summary, the risks of pursuing DHX8 as a drug target include the absence of clinical candidates and functional data, limited chemical probe availability, variable dependency and expression across cancer types, lack of genetic alterations to exploit, limited ligand diversity, and sparse research literature. These factors collectively suggest significant challenges in target validation, drug discovery, and therapeutic development for DHX8.
+
+### JSON_SUMMARY
+```json
+{
+  "compound_ids": ["ADP"],
+  "assay_values": ["four fold change biochemical bioactivities"],
+  "expression_systems": ["Escherichia coli", "Trichoplusia ni"],
+  "cell_lines": ["KMS20", "DND41", "IMR32", "OVCAR8", "COV434", "DB", "HT", "MJ", "DEL", "EN", "GB1", "GI1", "LN18", "F5", "H4", "BT12", "CME1", "59M", "ES2", "MCAS", "OVCAR4", "A549", "HCC15", "NCIH series", "MCF7", "BT20", "HCC38", "AGS", "GCIY", "MKN1", "CW2", "HT29", "SW48", "PC3", "VCAP", "MB1", "BHT101", "ECC2", "HUCCT1", "921", "MEL202"],
+  "literature_sources": ["2016 publication", "2024 publication"],
+  "risks": [
+    "No clinical candidates or approved drugs targeting DHX8",
+    "No functional or ADMET data reported",
+    "Limited chemical space exploration and chemical probes",
+    "Variable dependency and expression across cancer cell lines",
+    "Uniformly zero mutation, chemistry, and copy number ranks",
+    "Limited ligand diversity beyond ADP",
+    "Sparse publication record"
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[8] 11:52:46 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: biochemistry
+
+FACT CHECK: PASS
+
+REASONING: The agent's response accurately reflects the provided data, including the absence of clinical candidates and approved drugs targeting DHX8, lack of functional or ADMET data, limited biochemical bioactivity data (only four fold change measurements), no chemical probes or chemical space exploration data, variable dependency and expression across cancer cell lines, uniformly zero mutation, chemistry, and copy number ranks, limited ligand diversity beyond ADP, and sparse publication records (one publication each from 2016 and 2024). All these points are explicitly supported by the detailed data sections under "Chemistry," "Experimental_Tools," "Disease_Types," and "Ligandability."
+
+RESULT:
+Overall: passed | Individual: {'biochemistry': 'pass'}
+--------------------------------------------------------------------------------
+[9] 11:52:46 | PLANNER | ITERATION_2 - INPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+--------------------------------------------------------------------------------
+[10] 11:52:49 | PLANNER | ITERATION_2 - OUTPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+PLANNER THINKING:
+The disease_clinical and biochemistry agents have provided a comprehensive overview of the risks associated with targeting DHX8, highlighting its essentiality for cell viability, broad cancer associations, mutational and structural complexity, lack of clinical candidates, limited chemical probe availability, and sparse functional data. These responses collectively address biological, clinical, and biochemical risk factors. To further strengthen the risk assessment, exploring systems biology data could clarify potential pathway-level effects and systemic risks from DHX8 inhibition.
+
+FOLLOW-UP QUESTION:
+What are the key signaling pathways and protein-protein interactions involving DHX8, and how might targeting DHX8 disrupt these networks, potentially leading to systemic or off-target effects?
+
+DECISION: ROUTE_TO: systems_biology
+SET_GENE: DHX8
+
+REASONING FOR DECISION:
+Systems biology insights will complement existing clinical and biochemical data by revealing pathway memberships and interaction networks that inform potential systemic risks of DHX8 targeting.
+--------------------------------------------------------------------------------
+[11] 11:53:00 | SYSTEMS_BIOLOGY | ANALYSIS
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+Pursuing DHX8 as a drug target carries several risks based on the provided systems biology data:
+
+1. **Lack of Pathway Information and Complex Interactome**  
+   DHX8 has a complex interactome with 499 interactions involving 384 unique molecular partners, predominantly low confidence complexations (284 out of 499 interactions) and enzymatic reactions (134), but no pathway information is available for DHX8 (Signalling section). This complexity and lack of clear pathway context increase the risk of unintended off-target effects or unpredictable biological consequences when targeting DHX8.
+
+2. **Essential Role in Cancer Cell Viability**  
+   CRISPR knockout data from DepMap show that DHX8 is essential for the viability of multiple cancer cell lines across diverse cancer types, including leukemia, lymphoma, lung, and skin cancers, with CERES scores ranging from approximately -1.0 to below -2.0 (Disease Types section). Targeting DHX8 could therefore have broad cytotoxic effects, potentially affecting normal cells or causing toxicity due to its essential cellular functions.
+
+3. **Presence of Multiple Recurrent Mutations in Druggable Domains**  
+   DHX8 contains four annotated domains, with druggable cavities primarily located in the helicase conserved C-terminal, HA2, and OB-fold domains (residues 556 to 1187). Several residues within these cavities overlap with recurrent mutation sites found in various cancers (Multimodal Integration section). This mutational heterogeneity could complicate drug design and efficacy, as mutations may alter drug binding or lead to resistance.
+
+4. **Post-Translational Modifications and Ligand Binding Complexity**  
+   DHX8 undergoes multiple post-translational modifications (phosphorylation, ubiquitination, methylation) at numerous residues distributed throughout the protein, including within druggable domains (Multimodal Integration section). Ligand interactions with ADP and other ligands occur at multiple residues in these cavities. This biochemical complexity may affect drug binding and function, increasing the risk of unpredictable pharmacodynamics or interference with normal regulatory mechanisms.
+
+5. **Nuclear Localization and Involvement in Spliceosomal Complex**  
+   DHX8 is localized predominantly in the nucleoplasm and nuclear bodies and is involved in the catalytic step 2 spliceosome (Features section). Targeting a nuclear protein involved in essential RNA splicing processes risks disrupting fundamental cellular functions, potentially leading to widespread toxicity.
+
+6. **No Existing Drugs or Clinical Candidates**  
+   There are no FDA-approved drugs or clinical candidates targeting DHX8 reported for any cancer type (Disease Types section). This lack of precedent suggests challenges in drug development, possibly due to the protein’s essential functions, structural complexity, or safety concerns.
+
+In summary, the risks of pursuing DHX8 as a drug target include the complexity and essentiality of its biological roles, mutational heterogeneity in druggable domains, potential toxicity due to its nuclear and spliceosomal functions, and the absence of existing therapeutic precedents. These factors collectively suggest a high risk of off-target effects, toxicity, and challenges in achieving selective and effective inhibition.
+
+### JSON_SUMMARY
+```json
+{
+  "pathway_names": [],
+  "signalling_networks": ["DHX8 interactome with 499 interactions, mostly low confidence complexations"],
+  "protein_partners": ["384 unique molecular partners"],
+  "disease_links": [
+    "Associations with multiple cancers including stomach, cervical, endometrial, female-specific, prostate, mouth and oropharyngeal cancers",
+    "Essential for viability in multiple cancer cell lines (leukemia, lymphoma, lung, skin)"
+  ],
+  "mutation_and_structural_risks": [
+    "Multiple recurrent mutations overlapping druggable cavities in helicase conserved C-terminal, HA2, and OB-fold domains",
+    "Post-translational modifications and ligand binding complexity"
+  ],
+  "localization_and_function": [
+    "Nuclear localization in nucleoplasm and nuclear bodies",
+    "Involvement in catalytic step 2 spliceosome"
+  ],
+  "drug_development_status": [
+    "No FDA-approved drugs or clinical candidates targeting DHX8"
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[12] 11:53:02 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: systems_biology
+
+FACT CHECK: PASS
+
+REASONING: The agent's claims about DHX8's complex interactome with 499 interactions and 384 unique partners, predominantly low confidence complexations, are directly supported by the Signalling section. The essentiality of DHX8 in multiple cancer cell lines with CERES scores from approximately -1.0 to below -2.0 is confirmed in the Disease Types section. The presence of multiple recurrent mutations overlapping druggable cavities in the helicase conserved C-terminal, HA2, and OB-fold domains, as well as post-translational modifications and ligand binding complexity, are detailed in the Mutations and Ligandability sections. Nuclear localization and involvement in the catalytic step 2 spliceosome are supported by the Features section. The absence of FDA-approved drugs or clinical candidates targeting DHX8 is stated in the Disease Types and Ligandability sections. All these points are explicitly grounded in the provided data.
+
+RESULT:
+Overall: passed | Individual: {'systems_biology': 'pass'}
+--------------------------------------------------------------------------------
+[13] 11:53:02 | PLANNER | ITERATION_3 - INPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+--------------------------------------------------------------------------------
+[14] 11:53:05 | PLANNER | ITERATION_3 - OUTPUT
+
+INPUT:
+What are the risks associated with pursuing DHX8 as a drug target?
+
+OUTPUT:
+PLANNER THINKING:
+The three specialist agents (disease_clinical, biochemistry, and systems_biology) have provided a consistent and comprehensive overview of the risks associated with pursuing DHX8 as a drug target. Key risks include DHX8’s essentiality for cell viability across multiple cancer types, broad and variable expression complicating selective targeting, mutational and structural complexity in druggable domains, lack of existing drugs or clinical candidates, limited biochemical and ligand data, and potential toxicity due to its nuclear and spliceosomal functions. The current answers collectively address biological, clinical, biochemical, and systems-level risks, providing a well-rounded risk assessment.
+
+FOLLOW-UP QUESTION: NONE
+
+DECISION: STOP
+
+REASONING FOR DECISION:
+The integrated data from multiple perspectives sufficiently cover the major risks of targeting DHX8, with no significant gaps or missing evidence requiring further inquiry.
+--------------------------------------------------------------------------------
+[15] 11:53:16 | SYSTEM | FINAL_SUMMARY
+
+TEXT:
+🏁 FINAL SUMMARY
+================================================================================
+Question: What are the risks associated with pursuing DHX8 as a drug target?
+Total Iterations: 3
+Per-Agent Iterations: {'disease_clinical': 1, 'biochemistry': 1, 'systems_biology': 1}
+Agents Consulted: ['disease_clinical', 'biochemistry', 'systems_biology']
+Final Validation: passed
+
+FINAL ANSWER (Synthesized):
+1. Final Answer  
+Pursuing DHX8 as a drug target entails significant risks stemming from its essential role in cell viability across diverse cancer types, broad and elevated expression in multiple cancers, and complex structural features including recurrent mutations and post-translational modifications within druggable domains. The protein’s nuclear localization and involvement in critical spliceosomal functions further heighten the risk of systemic toxicity and off-target effects. Additionally, the absence of any FDA-approved drugs or clinical candidates, limited biochemical and functional data, sparse chemical probe availability, and a complex interactome with no clear pathway context collectively pose substantial challenges for drug development and target validation. These factors suggest that targeting DHX8 may lead to unpredictable biological consequences, toxicity, and difficulties in achieving selective and effective inhibition.
+
+2. Key Evidence  
+- [disease_clinical] DHX8 is essential for survival in multiple cancer cell lines (leukemia, lymphoma, lung, skin) with strong CRISPR dependency scores (CERES ~ -1.0 to < -2.0), indicating potential cytotoxicity if inhibited.  
+- [disease_clinical] Elevated DHX8 expression is observed across a broad spectrum of cancers (e.g., stomach, cervical, endometrial, prostate), complicating selective targeting and increasing off-target risks.  
+- [systems_biology] DHX8 has a complex interactome (499 interactions, mostly low confidence) but lacks defined pathway information, increasing unpredictability of systemic effects.  
+- [systems_biology] Multiple recurrent mutations overlap druggable cavities in helicase conserved C-terminal, HA2, and OB-fold domains, potentially affecting drug binding and resistance.  
+- [biochemistry] No clinical candidates, approved drugs, or functional/ADMET data exist for DHX8; only limited biochemical bioactivity data (four fold change measurements) are available, limiting drug discovery efforts.  
+- [systems_biology] DHX8 is localized in the nucleoplasm and nuclear bodies and participates in the catalytic step 2 spliceosome, implicating it in essential RNA splicing processes and raising toxicity concerns.  
+
+3. Discrepancies  
+- Dependency and expression data show variability across cancer cell lines, with biochemistry noting dependency scores ranging from 0 to 241 and expression from 0 to 28, while disease_clinical and systems_biology emphasize essentiality with negative CERES scores. This likely reflects heterogeneity in cell line models but does not negate the essentiality in key cancer types.  
+- Mutation and copy number variation ranks are reported as uniformly zero in biochemistry, suggesting lack of exploitable genetic alterations, whereas disease_clinical and systems_biology report multiple recurrent mutations in druggable domains. This discrepancy may arise from differences in data sources or interpretation but supports the presence of mutations relevant to drug design challenges.  
+
+4. Actionable Next Steps  
+- Conduct detailed functional studies to elucidate DHX8’s role in normal versus cancer cells, focusing on spliceosomal activity and cellular viability to better understand toxicity risks.  
+- Develop and characterize chemical probes targeting the helicase conserved C-terminal, HA2, and OB-fold domains to enable mechanistic studies and assess druggability despite mutational complexity.  
+- Perform comprehensive mutational impact analyses on recurrent variants overlapping druggable cavities to evaluate potential resistance mechanisms and guide inhibitor design.  
+- Investigate DHX8’s interactome with higher confidence methods to clarify pathway involvement and identify potential compensatory mechanisms or synthetic lethal partners for combination strategies.  
+- Explore patient stratification biomarkers based on DHX8 expression and dependency profiles across cancer subtypes to identify contexts where targeting DHX8 might be safer or more effective.
+--------------------------------------------------------------------------------

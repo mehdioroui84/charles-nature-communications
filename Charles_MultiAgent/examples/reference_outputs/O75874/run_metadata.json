@@ -1,0 +1,15 @@
+{
+  "accession": "O75874",
+  "question": "How should I validate whether IDH1 is an important drug discovery target for glioblastoma?",
+  "input_file": "gene_summaries/chunk_006/run_1/O75874_stitched.json",
+  "input_sha256": "0a8c37b04eaf8faec7d6e29cc6f84e27493fb0112e5adef9ee946645352b428f",
+  "provider": "institutional",
+  "model": "gpt-4.1-mini",
+  "azure_deployment": null,
+  "azure_api_version": "2024-08-01-preview",
+  "execution_date": "2026-12-01",
+  "elapsed_seconds": 60.0,
+  "python_version": "3.13.1",
+  "platform": "Darwin arm64",
+  "critique_validation": "passed"
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Original stitched target summaries for assistant demonstrations. Historical logs illustrate output format; exact input-version linkage is not asserted.",
+  "inputs": [
+    {
+      "accession": "Q02750",
+      "gene": "MAP2K1",
+      "file": "gene_summaries/chunk_007/run_1/Q02750_stitched.json",
+      "source_project_path": "results/gene_summaries/chunk_007/run_1/Q02750_stitched.json",
+      "sha256": "fda84195388646a86a0cd3afdf02ade51fa96b5924dd7509d945e19b5b80c589"
+    },
+    {
+      "accession": "O75874",
+      "gene": "IDH1",
+      "file": "gene_summaries/chunk_006/run_1/O75874_stitched.json",
+      "source_project_path": "results/gene_summaries/chunk_006/run_1/O75874_stitched.json",
+      "sha256": "0a8c37b04eaf8faec7d6e29cc6f84e27493fb0112e5adef9ee946645352b428f"
+    },
+    {
+      "accession": "P00533",
+      "gene": "EGFR",
+      "file": "gene_summaries/chunk_011/run_1/P00533_stitched.json",
+      "source_project_path": "results/gene_summaries/chunk_011/run_1/P00533_stitched.json",
+      "sha256": "e8bf34b16b26f46d5812171e9e5a1885293f8b917c14342e3dfc0aa8e896b943"
+    }
+  ]
+}

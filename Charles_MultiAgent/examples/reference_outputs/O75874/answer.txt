@@ -1,0 +1,20 @@
+1. Final Answer  
+IDH1 is a validated and important drug discovery target for glioblastoma based on strong clinical, molecular, biochemical, and structural evidence. It harbors a glioma-specific mutation hotspot at residue 132 (notably p.R132H), which is frequently mutated in glioblastoma and associated brain tumors. Glioblastoma cell lines show dependency on IDH1 for survival, and IDH1 is highly expressed in relevant glioblastoma models such as U87MG and U343. Structurally, IDH1 contains multiple druggable pockets overlapping the mutation hotspot, with FDA-approved and clinical candidate inhibitors (e.g., ivosidenib) demonstrating druggability. Chemical probes are available for functional validation in vitro. Collectively, these data support IDH1 as a critical and actionable target in glioblastoma drug discovery.
+
+2. Key Evidence  
+- [disease_clinical] IDH1 shows strong clinical association with brain tumors (clinical score 12.36) and glioblastoma, with elevated expression and mutation frequency (mutation hotspot p.R132H) in glioma samples; CRISPR knockout data indicate glioblastoma cell line dependency.  
+- [biochemistry] High expression of IDH1 in glioblastoma cell lines U87MG and U343; availability of category A chemical probe GSK864 and multiple potent inhibitors with low nanomolar IC50 values; presence of FDA-approved drug ivosidenib and several clinical candidates targeting IDH1.  
+- [structural_biology] IDH1’s mutation hotspot at residue 132 lies within a single catalytic domain containing multiple druggable pockets with high cavity consensus; pocket clusters 3 and 2 prioritized for drug targeting, including covalent targeting opportunities near residue 130; ligand-binding and PPI hotspots overlap mutation sites.  
+- [literature] TCGA deregulation data, COSMIC mutation data, and DepMap CRISPR knockout data corroborate IDH1’s role in glioblastoma and brain tumors.  
+- [biochemistry] Extensive biochemical characterization with over 16,000 bioactivity data points and 54 PDB structures of IDH1 bound to inhibitors and endogenous ligands support mechanistic understanding and drug design.
+
+3. Discrepancies  
+- Biochemistry data did not report mutation or dependency data for IDH1 in glioblastoma cell lines, whereas disease_clinical data provided CRISPR dependency scores; this discrepancy likely reflects different data sources but does not negate dependency evidence.  
+- Structural biology data did not explicitly list residue 132 among top residues in the highest priority pocket cluster but confirmed its proximity to druggable pockets, resolving any ambiguity about direct targeting feasibility.
+
+4. Actionable Next Steps  
+- Perform functional validation experiments using glioblastoma cell lines U87MG and U343 with the category A chemical probe GSK864 and other available inhibitors to assess effects on cell viability, proliferation, and relevant signaling pathways.  
+- Investigate the impact of IDH1 p.R132H mutation status on drug sensitivity and cellular phenotypes in glioblastoma models to confirm biomarker utility.  
+- Utilize structural insights from pocket clusters 3 and 2 to design or optimize covalent and non-covalent inhibitors targeting residues near 132 and 130, leveraging existing PDB structures for rational drug design.  
+- Monitor ongoing clinical trials of IDH1 inhibitors (ivosidenib, olutasidenib, vorasidenib, safusidenib, BAY1436032) in glioblastoma patients to correlate clinical outcomes with molecular and biochemical findings.  
+- Explore post-translational modifications (phosphorylation, acetylation, ubiquitination) of IDH1 in glioblastoma samples to understand regulatory mechanisms that may influence drug response or resistance.

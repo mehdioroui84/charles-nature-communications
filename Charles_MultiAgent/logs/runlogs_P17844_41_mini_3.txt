@@ -1,0 +1,496 @@
+📜 COMPLETE LOG DUMP
+================================================================================
+[1] 11:59:30 | PLANNER | INITIAL_PLANNING - INPUT
+
+INPUT:
+What mechanism or target-based toxicity risks should I consider for DDX5?
+--------------------------------------------------------------------------------
+[2] 11:59:32 | PLANNER | INITIAL_PLANNING - OUTPUT
+
+INPUT:
+What mechanism or target-based toxicity risks should I consider for DDX5?
+
+OUTPUT:
+PLANNER THINKING:
+The question asks about mechanism or target-based toxicity risks for the gene DDX5. This involves understanding the biological role of DDX5, its involvement in pathways, potential off-target effects, and any known toxicities related to targeting it. The best initial approach is to gather systems-level and biochemical information about DDX5 to understand its function, interactions, and any known toxicity mechanisms.
+
+EXECUTION PLAN:
+1. SET_GENE: DDX5
+2. Query the systems_biology agent to understand the signaling pathways and protein interactions involving DDX5, which can reveal potential toxicity risks from pathway perturbations.
+3. Query the biochemistry agent to gather information on biochemical functions, ligandability, and any known toxicities related to targeting DDX5.
+4. Integrate findings to identify mechanism or target-based toxicity risks.
+
+DECISION: ROUTE_TO: systems_biology
+--------------------------------------------------------------------------------
+[3] 11:59:35 | SYSTEMS_BIOLOGY | ANALYSIS
+
+INPUT:
+What mechanism or target-based toxicity risks should I consider for DDX5?
+
+OUTPUT:
+The provided data does not include any direct information about DDX5 or its mechanism or target-based toxicity risks. Instead, the data focuses exclusively on MAP2K1 (UniProt ID Q02750), detailing its signaling pathways, interactome, mutation landscape, subcellular localization, protein family, and disease associations, particularly in cancer.
+
+Since no information on DDX5 is present in the provided dataset, no conclusions or insights about DDX5's toxicity risks, mechanisms, or targets can be drawn from this data.
+
+### JSON_SUMMARY
+```json
+{
+  "pathway_names": [],
+  "signalling_networks": [],
+  "protein_partners": [],
+  "disease_links": [],
+  "literature_sources": []
+}
+```
+--------------------------------------------------------------------------------
+[4] 11:59:37 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: systems_biology
+
+FACT CHECK: PASS
+
+REASONING: The agent states that the provided data does not include any information about DDX5 and focuses exclusively on MAP2K1 (UniProt ID Q02750). This is fully supported by the provided dataset, which contains extensive information on MAP2K1 but no mention of DDX5 or its toxicity risks. The agent correctly concludes that no insights on DDX5 can be drawn from the data.
+
+RESULT:
+Overall: passed | Individual: {'systems_biology': 'pass'}
+--------------------------------------------------------------------------------
+[5] 11:59:37 | PLANNER | ITERATION_1 - INPUT
+
+INPUT:
+What mechanism or target-based toxicity risks should I consider for DDX5?
+--------------------------------------------------------------------------------
+[6] 11:59:39 | PLANNER | ITERATION_1 - OUTPUT
+
+INPUT:
+What mechanism or target-based toxicity risks should I consider for DDX5?
+
+OUTPUT:
+PLANNER THINKING:
+The systems_biology agent did not have any data on DDX5, indicating a gap in the current dataset for pathway and interaction information. To understand mechanism or target-based toxicity risks, biochemical and functional data on DDX5, including its molecular functions, ligandability, and known toxicities, would be critical. Therefore, the next step should be to query the biochemistry agent for detailed functional and toxicity-related information on DDX5.
+
+FOLLOW-UP QUESTION: What are the biochemical functions, ligandability, and any known mechanism or target-based toxicity risks associated with DDX5?
+
+DECISION: ROUTE_TO: biochemistry
+SET_GENE: DDX5
+
+REASONING FOR DECISION:
+Biochemical and functional data are essential to identify mechanism-based toxicity risks for DDX5, and the systems biology data is currently unavailable.
+--------------------------------------------------------------------------------
+[7] 11:59:55 | BIOCHEMISTRY | ANALYSIS
+
+INPUT:
+What are the biochemical functions, ligandability, and any known mechanism or target-based toxicity risks associated with DDX5?
+
+OUTPUT:
+The biochemical functions, ligandability, and known mechanism or target-based toxicity risks associated with DDX5 can be summarized as follows based on the provided data:
+
+**Biochemical Functions:**
+- DDX5 (UniProt ID P17844) is a DEAD-box helicase protein, as indicated by its association with ligands typical for helicase family members (e.g., ADP). The structural data show DDX5 co-crystallized with adenosine diphosphate (ADP; compound ID 1823984) in multiple crystal structures (PDB entries 3FE2 chain A and B), which supports its role in ATP-dependent RNA or DNA helicase activity. No other ligands are explicitly reported bound to DDX5, although related DEAD-box helicases bind ligands such as MLY, ANP (AMP-PNP), AMP, and ATPGAMMAS (Chemistry > SMALL_MOLECULES_CHARACTERIZATION).
+
+**Ligandability:**
+- The chemical space exploration includes six compounds tested for binding affinity or inhibitory activity against DDX5. The compounds show a range of dissociation constants (Kd) and inhibitory concentrations (IC50), indicating measurable ligand binding and potential for chemical modulation:
+  - Compound 2920714 has the lowest Kd of 15.73 nM, indicating high affinity binding.
+  - Compound 154268 has a Kd of 34.4 nM.
+  - Compound 266620 shows a Kd of 535 nM and an IC50 of 920 nM.
+  - Compound 746022 has a Kd of 1157.37 nM.
+  - Compound 3444981 has an IC50 of 30,000 nM, indicating weak inhibition.
+- Molecular weights of these compounds range from 392.1 to 503.17 Da, with normalized binding efficiency index (NBEI) values between 0.07 and 0.17, suggesting moderate ligand efficiency (Chemistry > CHEMICAL_SPACE_EXPLORATION).
+
+**Mechanism or Target-Based Toxicity Risks:**
+- No clinical candidates or approved drugs targeting DDX5 have been documented, and no chemical probes or cellular biomarker data are available, indicating limited current knowledge on toxicity risks directly linked to DDX5 targeting (Chemistry > SMALL_MOLECULES_CHARACTERIZATION; Experimental Tools > CHEMICAL_PROBES and Cellular_Biomarkers).
+- Analysis of human cancer cell lines shows that several cell lines from diverse lineages (central nervous system, lymphocyte, soft tissue, pancreas, ovary, urinary tract, skin) have the highest combined ranking scores (122), characterized by high expression scores (mostly 28) and zero mutation, dependency, chemistry, and copy number scores, with no warnings reported. This suggests these cell lines express DDX5 highly but do not show dependency or mutation-related vulnerabilities, implying a potentially low toxicity risk in these contexts (Experimental Tools > Cell_Line_Annotations).
+- Some cell lines with lower combined scores exhibit nonzero dependency scores, indicating genetic dependency on DDX5 in CRISPR or pharmacological perturbation assays. For example:
+  - SKNAS (neuroblastoma) with dependency score 1.
+  - MCF7 (breast carcinoma) with dependency score 11.
+  - HUPT3 (pancreas, ductal adenocarcinoma) with dependency score 59.
+  - DKMG (glioblastoma) with dependency score 28.
+- These dependencies suggest that inhibition of DDX5 could affect viability in certain cancer cell types, which may translate into therapeutic opportunities but also potential toxicity risks if normal cells with similar dependencies are affected (Experimental Tools > Cell_Line_Annotations).
+
+**Summary:**
+- DDX5 is a DEAD-box helicase with biochemical activity involving ATP/ADP binding.
+- Ligandability is demonstrated by several compounds with nanomolar to micromolar binding affinities.
+- No approved drugs or clinical candidates target DDX5, and no chemical probes or biomarkers are reported.
+- Cancer cell line data indicate variable dependency on DDX5, with some lines highly dependent, suggesting possible target-based toxicity risks in sensitive tissues or cancer types.
+- Overall, DDX5 represents a biochemically validated target with moderate ligandability but limited current clinical or toxicity data.
+
+### JSON_SUMMARY
+```json
+{
+  "compound_ids": [2920714, 154268, 266620, 746022, 3444981, 1823984],
+  "assay_values": [
+    {"compound_id": 2920714, "Kd": 15.73},
+    {"compound_id": 154268, "Kd": 34.4},
+    {"compound_id": 266620, "Kd": 535, "IC50": 920},
+    {"compound_id": 746022, "Kd": 1157.37},
+    {"compound_id": 3444981, "IC50": 30000}
+  ],
+  "expression_systems": ["Escherichia coli"],
+  "cell_lines": [
+    {"name": "SKNAS", "lineage": "peripheral nervous system", "dependency_score": 1},
+    {"name": "MCF7", "lineage": "breast carcinoma", "dependency_score": 11},
+    {"name": "HUPT3", "lineage": "pancreas, ductal adenocarcinoma", "dependency_score": 59},
+    {"name": "DKMG", "lineage": "central nervous system, glioblastoma", "dependency_score": 28},
+    {"name": "F5", "lineage": "central nervous system", "combined_score": 122, "expression_score": 28}
+  ],
+  "literature_sources": [2011, 2015, 2016, 2017, 2018, 2021, 2023]
+}
+```
+--------------------------------------------------------------------------------
+[8] 11:59:58 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: biochemistry
+
+FACT CHECK: PASS
+
+REASONING: The agent's response accurately reflects the provided data, including the biochemical function of DDX5 as a DEAD-box helicase with ADP co-crystallized in PDB entries 3FE2 chain A and B, the ligandability data with six compounds and their Kd/IC50 values, and the absence of clinical candidates or chemical probes. The cell line dependency and expression data cited (e.g., SKNAS, MCF7, HUPT3, DKMG) and the interpretation of toxicity risks are consistent with the Experimental Tools > Cell_Line_Annotations and Chemistry > SMALL_MOLECULES_CHARACTERIZATION sections.
+
+RESULT:
+Overall: passed | Individual: {'biochemistry': 'pass'}
+--------------------------------------------------------------------------------
+[9] 11:59:58 | PLANNER | ITERATION_2 - INPUT
+
+INPUT:
+What are the biochemical functions, ligandability, and any known mechanism or target-based toxicity risks associated with DDX5?
+--------------------------------------------------------------------------------
+[10] 12:00:01 | PLANNER | ITERATION_2 - OUTPUT
+
+INPUT:
+What are the biochemical functions, ligandability, and any known mechanism or target-based toxicity risks associated with DDX5?
+
+OUTPUT:
+PLANNER THINKING:
+The biochemistry agent provided a detailed and comprehensive summary of DDX5's biochemical functions, ligandability, and potential mechanism or target-based toxicity risks, including compound binding data and cell line dependency profiles. The systems biology agent did not have relevant data on DDX5, so no pathway or interaction context was added. Given the current information, the answer is reasonably comprehensive regarding biochemical and toxicity considerations for DDX5, though pathway and interaction data remain lacking.
+
+FOLLOW-UP QUESTION: Are there any known signaling pathways, protein-protein interactions, or disease associations involving DDX5 that could further inform potential mechanism-based toxicity risks?
+
+DECISION: ROUTE_TO: systems_biology
+
+REASONING FOR DECISION:
+To fill the gap in pathway and interaction context for DDX5, querying systems_biology again or with a more targeted approach may yield relevant data to complement the biochemical findings and better assess toxicity risks.
+--------------------------------------------------------------------------------
+[11] 12:00:23 | SYSTEMS_BIOLOGY | ANALYSIS
+
+INPUT:
+Are there any known signaling pathways, protein-protein interactions, or disease associations involving DDX5 that could further inform potential mechanism-based toxicity risks?
+
+OUTPUT:
+DDX5 (UniProt ID P17844) is involved in multiple signaling pathways and has extensive protein-protein interactions and disease associations that are relevant to understanding potential mechanism-based toxicity risks.
+
+**Signaling Pathways:**
+DDX5 is documented in several curated signaling pathways:
+- The "Direct p53 effectors" pathway (NCI Curated Human Pathways from PID), which includes 138 members.
+- The "AndrogenReceptor" pathway (NetPath) with 165 members.
+- The "TGF_beta_Receptor" pathway (NetPath) with 220 members.
+- Reactome pathways including "Estrogen-dependent gene expression" (119 members), "pre-mRNA splicing" (180 members), and "SUMOylation of transcription cofactors" (44 members).
+
+These pathways implicate DDX5 in critical regulatory networks involving tumor suppressor p53, hormone receptor signaling, and transcriptional regulation, which could influence toxicity profiles when perturbed.
+
+**Protein-Protein Interactions:**
+The DDX5 interactome is extensive, comprising 947 interactions with 768 unique molecular partners. Interaction types include:
+- 470 low confidence complexation events (most frequent).
+- 349 interactions within the same complex.
+- 118 enzymatic reactions.
+- 9 transcriptional interactions.
+- 1 direct binding event.
+
+This broad interactome suggests DDX5 functions in diverse molecular contexts, potentially affecting multiple cellular processes. However, no specific protein-protein interaction hotspots or interface cavities have been identified in structural analyses, and no druggable pockets overlap with mutation clusters or post-translational modification sites.
+
+**Mutation Landscape and Post-Translational Modifications:**
+DDX5 harbors somatic mutations across many cancer types, including colorectal, lung, breast, cervical, ovarian, uterine, gastric, skin, liver, bladder, pancreatic, kidney, urinary tract carcinomas, lymphoma, glioma, thymoma, neuroblastoma, esophageal carcinoma, and sarcoma. Mutations include missense, nonsense, frameshift, silent, splice site, and insertion/deletion variants, with recurrent mutation clusters around residues 340–460 and 520–540.
+
+Post-translational modifications (PTMs) are extensively mapped, including phosphorylation (with kinase substrates at residues 69, 198, 564, and 593), methylation, acetylation, ubiquitination, and sumoylation at multiple residues. These PTMs may regulate DDX5 activity and interactions, influencing cellular responses and toxicity mechanisms.
+
+**Disease Associations:**
+DDX5 is associated with multiple cancer types, with the highest combined clinical and molecular scores in:
+- Ovarian cancer (10.20)
+- Breast cancer (8.95)
+- Mouth and oropharyngeal cancer (5.46)
+- Endometrial cancer (5.17)
+- Soft tissue cancer (5.03)
+- Stomach cancer (4.70)
+- Bladder cancer (4.59)
+- Lymphoma (4.47)
+- Brain tumor (4.33)
+- Lung cancer (3.99)
+- Female cancers (3.87)
+- Bile duct cancer (3.52)
+- Eye cancer (3.26)
+- Kidney cancer (3.20)
+- Liver cancer (3.11)
+- Adrenal cancer (2.91)
+- Bowel cancer (2.82)
+- Prostate cancer (2.75)
+- Skin cancer (2.60)
+
+Lower association scores are noted for leukemia, head and neck cancer, mesothelioma, male cancers, and thyroid cancer. No FDA-approved drugs or clinical candidates target DDX5 for any cancer type.
+
+Dependency on DDX5 is observed across numerous cancer cell lines from diverse cancer types, with CRISPR knockout data showing essentiality (CERES scores below zero) in many lines, indicating DDX5's critical role in cancer cell survival.
+
+**Summary:**
+- DDX5 participates in key signaling pathways related to p53, androgen receptor, TGF-beta receptor, estrogen-dependent gene expression, and transcriptional regulation.
+- It has a large interactome with diverse interaction types, suggesting broad functional roles.
+- Somatic mutations and extensive PTMs in DDX5 are linked to multiple cancer types, indicating potential sites for altered function or toxicity.
+- Strong disease associations with various cancers and essentiality in cancer cell lines highlight DDX5 as a critical molecular player with potential toxicity risks if disrupted.
+
+These data collectively inform that perturbations in DDX5 function, interactions, or regulation could contribute to mechanism-based toxicity risks, especially in the context of cancer biology.
+
+### JSON_SUMMARY
+```json
+{
+  "pathway_names": [
+    "Direct p53 effectors",
+    "AndrogenReceptor",
+    "TGF_beta_Receptor",
+    "Estrogen-dependent gene expression",
+    "pre-mRNA splicing",
+    "SUMOylation of transcription cofactors"
+  ],
+  "signalling_networks": [
+    "p53 signaling",
+    "Androgen receptor signaling",
+    "TGF-beta receptor signaling",
+    "Estrogen receptor signaling",
+    "Transcriptional regulation via SUMOylation"
+  ],
+  "protein_partners": [
+    "768 unique molecular partners",
+    "470 low confidence complexation events",
+    "349 same complex interactions",
+    "118 enzymatic reactions",
+    "9 transcriptional interactions",
+    "1 direct binding event"
+  ],
+  "disease_links": [
+    "Ovarian cancer",
+    "Breast cancer",
+    "Mouth and oropharyngeal cancer",
+    "Endometrial cancer",
+    "Soft tissue cancer",
+    "Stomach cancer",
+    "Bladder cancer",
+    "Lymphoma",
+    "Brain tumour",
+    "Lung cancer",
+    "Female cancers",
+    "Bile duct cancer",
+    "Eye cancer",
+    "Kidney cancer",
+    "Liver cancer",
+    "Adrenal cancer",
+    "Bowel cancer",
+    "Prostate cancer",
+    "Skin cancer"
+  ],
+  "mutation_clusters": [
+    "Residues 340-460",
+    "Residues 520-540"
+  ],
+  "post_translational_modifications": [
+    "Phosphorylation (kinase substrates at residues 69, 198, 564, 593)",
+    "Methylation",
+    "Acetylation",
+    "Ubiquitination",
+    "Sumoylation"
+  ],
+  "literature_sources": [
+    "NCI Curated Human Pathways from PID",
+    "NetPath",
+    "Reactome version 61",
+    "COSMIC and TCGA mutation data",
+    "DepMap CRISPR knockout data"
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[12] 12:00:28 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: systems_biology
+
+FACT CHECK: PASS
+
+REASONING: The agent's response is fully supported by the provided data sections. The signaling pathways listed (Direct p53 effectors, AndrogenReceptor, TGF_beta_Receptor, Estrogen-dependent gene expression, pre-mRNA splicing, SUMOylation of transcription cofactors) match exactly the "Signalling" section. The protein-protein interaction counts and types correspond precisely to the "Signalling" > "INTERACTOME" subsection. The mutation landscape details, including cancer types, mutation types, and recurrent clusters at residues 340-460 and 520-540, are directly from the "Mutations" > "MUTATION_LANDSCAPE" subsection. Post-translational modifications and kinase substrate residues (69, 198, 564, 593) are also detailed in the same section. Disease associations with cancer types and their scores are consistent with the "Disease_Types" > "CANCER_TYPES_ASSOCIATION" subsection. Dependency data from CRISPR knockout studies and CERES scores are also reported in the disease section. The summary and JSON output accurately reflect the data. No unsupported claims or extraneous information are present.
+
+RESULT:
+Overall: passed | Individual: {'systems_biology': 'pass'}
+--------------------------------------------------------------------------------
+[13] 12:00:28 | PLANNER | ITERATION_3 - INPUT
+
+INPUT:
+Are there any known signaling pathways, protein-protein interactions, or disease associations involving DDX5 that could further inform potential mechanism-based toxicity risks?
+--------------------------------------------------------------------------------
+[14] 12:00:34 | PLANNER | ITERATION_3 - OUTPUT
+
+INPUT:
+Are there any known signaling pathways, protein-protein interactions, or disease associations involving DDX5 that could further inform potential mechanism-based toxicity risks?
+
+OUTPUT:
+PLANNER THINKING:
+The systems_biology and biochemistry agents have provided a comprehensive overview of DDX5's involvement in key signaling pathways, extensive protein interactions, mutation and PTM landscape, disease associations, biochemical functions, ligandability, and cell line dependencies. These data collectively highlight potential mechanism-based toxicity risks related to perturbation of critical pathways (p53, hormone receptors, transcription regulation) and essential cellular functions (helicase activity), as well as variable dependency in cancer cell lines that may translate to toxicity in sensitive tissues. No approved drugs or clinical candidates targeting DDX5 exist, and no chemical probes or biomarkers are reported, indicating limited direct clinical toxicity data but a strong biological rationale for careful consideration of toxicity risks when targeting DDX5.
+
+FOLLOW-UP QUESTION: Are there any reported adverse effects, toxicity phenotypes, or safety signals from experimental models or clinical studies involving DDX5 inhibition or modulation that could provide direct evidence of mechanism-based toxicity risks?
+
+DECISION: ROUTE_TO: search_agent
+
+REASONING FOR DECISION:
+To complement the mechanistic and biochemical data, querying external literature for experimental or clinical toxicity evidence related to DDX5 targeting will provide critical insights into actual toxicity phenotypes and safety concerns.
+--------------------------------------------------------------------------------
+[15] 12:00:34 | PUBMED_TOOL | SEARCH_START
+
+INPUT:
+DDX5 inhibition AND toxicity
+--------------------------------------------------------------------------------
+[16] 12:00:35 | PUBMED_TOOL | SEARCH_COMPLETE
+
+OUTPUT:
+Retrieved 10 articles
+--------------------------------------------------------------------------------
+[17] 12:00:49 | SEARCH_AGENT | SEARCH_COMPLETE
+
+INPUT:
+Are there any reported adverse effects, toxicity phenotypes, or safety signals from experimental models or clinical studies involving DDX5 inhibition or modulation that could provide direct evidence of mechanism-based toxicity risks?
+
+OUTPUT:
+Retrieved 10 articles for query: DDX5 inhibition AND toxicity
+--------------------------------------------------------------------------------
+[18] 12:00:49 | SEARCH_AGENT | SYNTHESIS
+
+INPUT:
+Are there any reported adverse effects, toxicity phenotypes, or safety signals from experimental models or clinical studies involving DDX5 inhibition or modulation that could provide direct evidence of mechanism-based toxicity risks?
+
+OUTPUT:
+1. **Direct Answer**:  
+Yes, there are reported adverse effects and toxicity phenotypes associated with DDX5 inhibition or modulation in experimental models, which provide direct evidence of mechanism-based toxicity risks. However, these toxicities appear context-dependent and often relate to increased reactive oxygen species (ROS) and effects on cell proliferation and differentiation, with some studies showing selective toxicity to cancer cells but minimal effects on normal cells.
+
+2. **Key Evidence**:  
+- In acute myeloid leukemia (AML) models, DDX5 inhibition slows proliferation and induces apoptosis via ROS production, but is not toxic to normal bone marrow cells, indicating a therapeutic window (PMID: 24910429).  
+- A fully human monoclonal antibody targeting DDX5 selectively inhibited acute promyelocytic leukemia (APL) cell proliferation without toxicity to normal neutrophils or tissues, again implicating ROS in the mechanism (PMID: 32690860).  
+- In neurodegenerative disease models, inhibition of DEAD-box RNA helicases including DDX5 by toxic dipeptide repeat proteins caused neuronal toxicity by impairing ribosome biogenesis (PMID: 30250194).  
+- Depletion of DDX5 in combination with other transcription termination factors increased DNA damage and cell death upon WEE1 inhibition, suggesting a role in genome stability (PMID: 41569153).  
+- Nanoparticles targeting DDX5 showed low cytotoxicity in antiviral studies, indicating potential safety in non-cancer contexts (PMID: 41354131).  
+
+3. **Mechanisms**:  
+- DDX5 inhibition induces apoptosis primarily through increased ROS production, which can be mitigated by ROS scavengers or BCL2 overexpression (PMID: 24910429, 32690860).  
+- DDX5 is involved in ribosome biogenesis; its inhibition impairs ribosomal RNA synthesis leading to neurotoxicity in neuronal models (PMID: 30250194).  
+- DDX5 participates in transcription termination; its depletion exacerbates DNA damage under replication stress conditions (PMID: 41569153).  
+- The selective toxicity to cancer cells versus normal cells may be due to differential dependence on DDX5 for proliferation and survival.  
+
+4. **Clinical Implications**:  
+- DDX5 is a promising therapeutic target in AML and APL with potential for selective cancer cell killing and minimal normal tissue toxicity (PMID: 24910429, 32690860).  
+- Careful monitoring of ROS-related toxicity and potential neurotoxicity is warranted in therapeutic strategies targeting DDX5 (PMID: 30250194).  
+- Combination therapies targeting DDX5 and apoptotic pathways (e.g., BCL2 inhibitors) may enhance efficacy (PMID: 24910429).  
+- Understanding DDX5’s role in transcription termination and genome stability could inform combination treatments with DNA damage-inducing agents (PMID: 41569153).  
+
+5. **Literature Quality**:  
+- The evidence includes in vitro cell line studies, in vivo mouse models, and mechanistic molecular biology investigations, providing a robust preclinical foundation.  
+- Some studies are recent and published in reputable journals, but clinical data on DDX5 inhibition toxicity remain limited.  
+- The selective toxicity findings are promising but require further validation in clinical trials.  
+
+### JSON_SUMMARY
+```json
+{
+  "pmids": [
+    "24910429",
+    "32690860",
+    "30250194",
+    "41569153",
+    "41354131"
+  ],
+  "query": "DDX5 inhibition AND toxicity",
+  "status": "success",
+  "mechanisms": [
+    "ROS-mediated apoptosis",
+    "Impaired ribosome biogenesis",
+    "Transcription termination and genome stability",
+    "Selective cancer cell dependence on DDX5"
+  ],
+  "clinical_implications": [
+    "Selective targeting of AML and APL cells",
+    "Potential neurotoxicity risk",
+    "Combination with BCL2 inhibitors",
+    "Combination with DNA damage-inducing therapies"
+  ],
+  "biomarkers": [
+    "DDX5",
+    "ROS",
+    "BCL2",
+    "Ribosomal RNA levels"
+  ],
+  "therapeutics": [
+    "DDX5-targeting monoclonal antibodies",
+    "siRNA knockdown",
+    "BCL2 family inhibitors",
+    "ROS scavengers (e.g., N-acetyl-L-cysteine)"
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[19] 12:00:54 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: search_agent
+
+FACT CHECK: PASS
+
+REASONING: The agent's response is well supported by the PubMed literature retrieved in the search results. For example, the claim that DDX5 inhibition induces apoptosis via ROS in AML models with minimal toxicity to normal cells is directly supported by PMID: 24910429. The selective inhibition of APL cells by a DDX5-targeting monoclonal antibody with ROS involvement is supported by PMID: 32690860. Neurotoxicity via impaired ribosome biogenesis due to DDX5 inhibition is supported by PMID: 30250194. The role of DDX5 in transcription termination and genome stability under WEE1 inhibition is supported by PMID: 41569153. Low cytotoxicity of nanoparticles targeting DDX5 in antiviral studies is supported by PMID: 41354131. These specific examples confirm that the agent's statements are grounded in the provided literature sources.
+
+RESULT:
+Overall: passed | Individual: {'search_agent': 'pass'}
+--------------------------------------------------------------------------------
+[20] 12:00:54 | PLANNER | ITERATION_4 - INPUT
+
+INPUT:
+Are there any reported adverse effects, toxicity phenotypes, or safety signals from experimental models or clinical studies involving DDX5 inhibition or modulation that could provide direct evidence of mechanism-based toxicity risks?
+--------------------------------------------------------------------------------
+[21] 12:00:59 | PLANNER | ITERATION_4 - OUTPUT
+
+INPUT:
+Are there any reported adverse effects, toxicity phenotypes, or safety signals from experimental models or clinical studies involving DDX5 inhibition or modulation that could provide direct evidence of mechanism-based toxicity risks?
+
+OUTPUT:
+PLANNER THINKING:
+The search_agent has provided a comprehensive and direct answer with multiple literature references reporting adverse effects and toxicity phenotypes related to DDX5 inhibition, including ROS-mediated apoptosis, neurotoxicity via impaired ribosome biogenesis, and genome instability. The systems_biology and biochemistry data complement this by outlining DDX5’s broad functional roles, pathway involvements, and ligandability, supporting the mechanistic basis for these toxicities. Given the robust preclinical evidence and mechanistic insights already gathered, the current answer sufficiently addresses the question about mechanism-based toxicity risks of DDX5 inhibition.
+
+FOLLOW-UP QUESTION: NONE
+DECISION: STOP
+REASONING FOR DECISION:
+The integrated evidence from experimental models and clinical studies already provides direct and mechanistic insights into DDX5-related toxicity risks, fulfilling the user’s request comprehensively.
+--------------------------------------------------------------------------------
+[22] 12:01:10 | SYSTEM | FINAL_SUMMARY
+
+TEXT:
+🏁 FINAL SUMMARY
+================================================================================
+Question: What mechanism or target-based toxicity risks should I consider for DDX5?
+Total Iterations: 4
+Per-Agent Iterations: {'systems_biology': 2, 'biochemistry': 1, 'search_agent': 1}
+Agents Consulted: ['systems_biology', 'biochemistry', 'search_agent']
+Final Validation: passed
+
+FINAL ANSWER (Synthesized):
+1. Final Answer  
+DDX5 is a multifunctional DEAD-box RNA helicase involved in critical signaling pathways (p53, androgen receptor, TGF-beta, estrogen receptor) and extensive protein interactions, with frequent somatic mutations and post-translational modifications linked to diverse cancers. Mechanism-based toxicity risks from targeting DDX5 primarily arise from its role in regulating reactive oxygen species (ROS)-mediated apoptosis, ribosome biogenesis, transcription termination, and genome stability. Experimental evidence shows that DDX5 inhibition selectively induces apoptosis in cancer cells (e.g., AML, APL) via ROS accumulation, sparing normal cells, but also poses potential neurotoxicity risks due to impaired ribosomal RNA synthesis. Dependency data from cancer cell lines indicate variable essentiality, suggesting tissue- and context-specific vulnerabilities. No approved drugs or clinical candidates currently target DDX5, and ligandability is moderate with some compounds showing nanomolar affinity. Overall, toxicity risks are context-dependent, with selective cancer cell toxicity balanced against possible adverse effects in normal proliferative or neuronal tissues.
+
+2. Key Evidence  
+- [systems_biology] DDX5 participates in key signaling pathways including p53 effectors, androgen receptor, TGF-beta receptor, estrogen-dependent gene expression, and transcriptional regulation via SUMOylation, implicating it in critical cellular processes influencing toxicity (PMID sources: NCI PID, NetPath, Reactome).  
+- [systems_biology] Extensive interactome with 768 unique partners and recurrent mutation clusters at residues 340–460 and 520–540, plus multiple PTMs (phosphorylation, methylation, acetylation, ubiquitination, sumoylation) that regulate function and may modulate toxicity.  
+- [biochemistry] DDX5 is a DEAD-box helicase with ATP/ADP binding confirmed by crystal structures; several small molecules bind with nanomolar to micromolar affinity, but no clinical candidates or chemical probes exist, limiting direct toxicity data from pharmacological targeting.  
+- [biochemistry] Cancer cell line dependency scores vary, with some lines (e.g., neuroblastoma SKNAS, breast carcinoma MCF7, pancreatic HUPT3, glioblastoma DKMG) showing genetic dependency on DDX5, indicating potential target-based toxicity in sensitive tissues.  
+- [literature] Experimental models demonstrate that DDX5 inhibition induces apoptosis via ROS production selectively in cancer cells (AML, APL) without harming normal bone marrow or neutrophils (PMIDs: 24910429, 32690860).  
+- [literature] DDX5 inhibition impairs ribosome biogenesis causing neurotoxicity in neuronal models (PMID: 30250194), and its depletion exacerbates DNA damage under replication stress, linking it to genome stability (PMID: 41569153).  
+- [literature] Nanoparticles targeting DDX5 show low cytotoxicity in antiviral contexts, suggesting potential safety outside cancer (PMID: 41354131).
+
+3. Discrepancies  
+- While some cancer cell lines show high dependency on DDX5, others with high expression do not show dependency or mutation vulnerabilities, indicating heterogeneity in toxicity risk across tissues.  
+- No druggable pockets or mutation/PTM hotspots overlap structurally, suggesting challenges in designing selective inhibitors that avoid off-target toxicity.  
+- Limited clinical or chemical probe data create uncertainty about translating preclinical toxicity findings to humans.
+
+4. Actionable Next Steps  
+- Conduct detailed in vivo toxicity studies focusing on ROS-related effects and neurotoxicity in models with DDX5 inhibition to better define therapeutic windows and off-target risks.  
+- Develop and characterize selective chemical probes or monoclonal antibodies targeting DDX5 to enable mechanistic studies and biomarker development (e.g., ROS levels, ribosomal RNA).  
+- Investigate combination therapies pairing DDX5 inhibitors with BCL2 family inhibitors or DNA damage-inducing agents to enhance cancer selectivity and mitigate resistance, guided by dependency data.  
+- Perform structural studies to identify or engineer druggable pockets that avoid mutation/PTM sites, improving selectivity and reducing toxicity risks.  
+- Expand cancer cell line and normal tissue profiling to map DDX5 dependency and expression comprehensively, informing patient stratification and toxicity prediction.
+--------------------------------------------------------------------------------

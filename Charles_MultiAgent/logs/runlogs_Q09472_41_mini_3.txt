@@ -1,0 +1,310 @@
+📜 COMPLETE LOG DUMP
+================================================================================
+[1] 11:32:20 | PLANNER | INITIAL_PLANNING - INPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+--------------------------------------------------------------------------------
+[2] 11:32:25 | PLANNER | INITIAL_PLANNING - OUTPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+PLANNER THINKING:
+The question asks about the potential of EP300 as a drug discovery target and its relevance to specific cancers. To answer this, I need to understand EP300's mutation profile, disease associations, ligandability (druggability), and pathway involvement. The best initial approach is to consult disease_clinical for mutation spectrum, cancer associations, and clinical relevance, then possibly biochemistry or structural_biology for ligandability and druggability insights.
+
+EXECUTION PLAN:
+1. Set the gene context to EP300.
+2. Query disease_clinical to assess EP300's mutation spectrum, cancer type associations, and clinical relevance.
+3. Based on disease_clinical results, evaluate if EP300 is a promising target in specific cancers.
+4. If promising, consult biochemistry and/or structural_biology to check ligandability and druggability.
+5. Summarize findings to determine if EP300 is worth pursuing and for which cancer types.
+
+SET_GENE: EP300
+DECISION: ROUTE_TO: disease_clinical
+--------------------------------------------------------------------------------
+[3] 11:32:40 | DISEASE_CLINICAL | ANALYSIS
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+EP300 is a compelling target for novel drug discovery projects in oncology based on the provided data. It is implicated in multiple cancer types with significant combined molecular scores, particularly in skin cancer (6.57), cervical cancer (6.32), and endometrial cancer (5.71). Other cancers with notable scores include bladder, ovarian, female-specific, breast, liver, pancreatic, stomach, brain tumor, and lung cancers, with combined molecular scores ranging from approximately 4.2 to 5.1. This broad association suggests EP300's relevance across diverse malignancies.
+
+TCGA deregulation data show elevated EP300 expression scores in many cancers, with the highest expression in stomach cancer (13.17), breast cancer (12.64), skin cancer (12.53), thyroid cancer (12.70), kidney cancer (12.31), lung cancer (12.29), bowel cancer (12.14), ovarian cancer (12.42), prostate cancer (12.25), cervical cancer (11.95), and others. The association scores derived from TCGA deregulation data are highest in skin cancer (0.29), cervical cancer (0.28), bladder cancer (0.22), female cancers (0.22), ovarian cancer (0.21), bile duct cancer (0.22), and endometrial cancer (0.25), supporting the molecular relevance of EP300 in these cancers.
+
+CRISPR knockout data from DepMap reveal that several cancer cell lines, including those from hematological malignancies (e.g., DB, EJM, DEL), lung, and skin cancers, show dependency on EP300, indicated by negative CERES scores (e.g., DB -1.89, EJM -1.71, KARPAS299 -1.33). This functional dependency underscores EP300's potential as a therapeutic target.
+
+Structurally, EP300 contains multiple druggable domains, including a Bromodomain (amino acids 1058–1144), an atypical RING domain (1156–1195), and a Histone acetylation domain (1306–1612). Druggable cavities are primarily located within the Bromodomain and Histone acetylation domain, which also harbor ligand binding sites and protein-protein interaction (PPI) hotspots. These regions coincide with mutation clusters and post-translational modification (PTM) sites, suggesting functional importance and potential for targeted intervention.
+
+Mutation data from COSMIC and TCGA reveal numerous missense, nonsense, frameshift, and splice site mutations distributed throughout EP300, including recurrent mutations such as p.D1399N/Y, p.R1627W/G/C, and p.M1470fs*, many within the Bromodomain and Histone acetylation domains. These mutations occur in various cancers, including colorectal, lung, lymphoma, uterine, gastric, skin, bladder, cervical, glioma, pancreatic, and ovarian carcinomas, indicating EP300's broad oncogenic relevance.
+
+Importantly, no FDA-approved drugs or clinical candidates targeting EP300 are currently reported for any cancer type, highlighting an unmet need and opportunity for novel drug discovery.
+
+In summary, EP300 is worth pursuing for novel drug discovery, especially for skin cancer, cervical cancer, and endometrial cancer, where it shows the highest combined molecular and association scores, elevated expression, and functional dependency. The presence of druggable domains with structural and mutation data further supports its potential as a therapeutic target.
+
+### JSON_SUMMARY
+```json
+{
+  "disease_names": ["skin cancer", "cervical cancer", "endometrial cancer", "bladder cancer", "ovarian cancer", "female cancers", "breast cancer", "liver cancer", "pancreatic cancer", "stomach cancer", "brain tumor", "lung cancer"],
+  "cancer_types": ["skin cancer", "cervical cancer", "endometrial cancer", "bladder cancer", "ovarian cancer", "breast cancer", "lung cancer", "stomach cancer", "thyroid cancer", "kidney cancer", "prostate cancer", "bile duct cancer", "pancreatic cancer"],
+  "multimodal_integration": ["Bromodomain (1058-1144)", "atypical RING domain (1156-1195)", "Histone acetylation domain (1306-1612)", "ligand binding sites near residues 1201 and 1704", "PPI hotspots at residues 1147, 1151, 1152, 1297, 1308, 1315, 1408, 1423, 1427, 1459, 1461, 1611"],
+  "ptms": ["phosphorylation", "acetylation", "methylation", "ubiquitination", "sumoylation"],
+  "recurrent_variants": ["p.D1399N/Y", "p.R1627W/G/C", "p.M1470fs*", "p.P1452L/H", "p.Y1414C/D", "p.E1524*", "p.Q1082*", "p.Q829*", "p.Q1645*", "p.Q2258*", "p.E2252*"],
+  "biomarkers": ["elevated EP300 expression in skin, cervical, endometrial, stomach, breast cancers", "dependency in cancer cell lines (negative CERES scores)"],
+  "clinical_trials": [],
+  "literature_sources": ["COSMIC", "TCGA", "DepMap", "PDB entries 7UGI_B and 8GZC_B"]
+}
+````
+
+- TOOL_USED: None (used provided JSON only)
+--------------------------------------------------------------------------------
+[4] 11:32:43 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: disease_clinical
+
+FACT CHECK: PASS
+
+REASONING: The agent's response accurately reflects the provided data on EP300's involvement in multiple cancer types, highlighting skin, cervical, and endometrial cancers as having the highest combined molecular scores (6.57, 6.32, and 5.71 respectively) and elevated TCGA expression scores (e.g., skin cancer 12.53, cervical cancer 11.95). The mention of CRISPR knockout dependency scores (e.g., DB -1.89, EJM -1.71, KARPAS299 -1.33) and the detailed structural domain information (Bromodomain 1058-1144, atypical RING 1156-1195, Histone acetylation 1306-1612) with druggable cavities and mutation clusters is fully supported by the "Disease_Types" and "Mutations" sections of the data. The absence of FDA-approved drugs or clinical candidates targeting EP300 is also confirmed in the "Ligandability" and "Disease_Types" sections.
+
+RESULT:
+Overall: passed | Individual: {'disease_clinical': 'pass'}
+--------------------------------------------------------------------------------
+[5] 11:32:43 | PLANNER | ITERATION_1 - INPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+--------------------------------------------------------------------------------
+[6] 11:32:46 | PLANNER | ITERATION_1 - OUTPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+PLANNER THINKING:
+The disease_clinical agent provided a comprehensive and well-supported answer indicating EP300 is a promising drug target, especially in skin, cervical, and endometrial cancers, supported by mutation data, expression profiles, functional dependency, and druggable domains. The answer also noted the absence of current clinical candidates, highlighting an opportunity. Next, it would be valuable to confirm the ligandability and druggability of EP300’s key domains from a biochemical and structural perspective to strengthen the rationale for drug discovery.
+
+FOLLOW-UP QUESTION:
+What is the ligandability and druggability profile of EP300’s Bromodomain and Histone acetylation domain, and are there any known small molecule inhibitors or chemical probes targeting these domains?
+
+DECISION: ROUTE_TO: biochemistry
+
+REASONING FOR DECISION:
+To fully assess EP300’s potential as a drug target, biochemical insights into ligand binding and druggability of its key domains are essential, complementing the clinical and mutation data already reviewed.
+--------------------------------------------------------------------------------
+[7] 11:32:58 | BIOCHEMISTRY | ANALYSIS
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+Based on the provided biochemistry data, EP300 is a promising target for novel drug discovery, particularly in certain cancer types.
+
+1. Drug Discovery Potential:
+- Extensive biochemical and structural characterization exists for EP300, with 1,733 compounds tested and 2,730 bioactivity data points, including 1,269 IC50 measurements and 306 inhibition assays (Chemistry > SMALL_MOLECULES_CHARACTERIZATION).
+- Several potent compounds have been identified with low nanomolar activity values, such as compound 790465 (A-485) with a Kd of 0.00128 nM and compound 3445354 with an IC50 of 1.2 nM, indicating strong inhibitory potential (Chemistry > CHEMICAL_SPACE_EXPLORATION).
+- Seven chemical probes categorized as A (high suitability for biological experiments) are available for EP300, including GNE-781, GNE-049, CPI-1612, and A-485, with good cell-based ratings and Probe Miner scores (Experimental Tools > CHEMICAL_PROBES).
+- Structural data include 32 PDB entries with compounds co-crystallized with EP300, supporting structure-based drug design (Experimental Tools > Biochemical_End_Points).
+
+2. Cancer Types for Targeting EP300:
+- Cell line dependency and expression data highlight the highest combined scores in:
+  - VCAP cell line: derived from prostate adenocarcinoma metastatic to bone, with the highest combined score (1), dependency rank (1), and expression rank (21) (Experimental Tools > Cell_Line_Annotations).
+  - DB cell line: derived from diffuse large B-cell lymphoma (DLBCL), metastatic to ascites, with combined score 2 and dependency rank 2 (Experimental Tools > Cell_Line_Annotations).
+  - Multiple myeloma cell lines L363, KMM1, and EJM also show high combined scores and dependency ranks, indicating EP300 dependency in these hematopoietic malignancies (Experimental Tools > Cell_Line_Annotations).
+- Other notable cancer types with EP300 dependency include esophageal squamous cell carcinoma (TE8 cell line) and breast carcinoma (MDAMB453 cell line), though with lower combined scores (Experimental Tools > Cell_Line_Annotations).
+
+3. Summary:
+- EP300 has no approved drugs or clinical candidates yet, but the availability of potent chemical probes and extensive biochemical data supports its druggability.
+- The strongest rationale for pursuing EP300 as a drug target lies in prostate adenocarcinoma (VCAP cell line) and hematopoietic/lymphoid cancers such as diffuse large B-cell lymphoma and multiple myeloma, where EP300 shows high dependency and expression.
+- The presence of well-characterized chemical probes (e.g., A-485, CPI-1612) facilitates biological validation and early drug discovery efforts.
+
+Therefore, EP300 is worth pursuing for novel drug discovery, with prostate adenocarcinoma and hematopoietic/lymphoid malignancies (especially diffuse large B-cell lymphoma and multiple myeloma) being the most relevant cancer indications based on dependency and expression data.
+
+### JSON_SUMMARY
+```json
+{
+  "compound_ids": ["790465", "3445354", "788935", "2897513", "751163", "788110"],
+  "assay_values": [
+    {"compound_id": "790465", "Kd": 0.00128},
+    {"compound_id": "3445354", "IC50": 1.2},
+    {"compound_id": "788935", "Kd": 0.12}
+  ],
+  "expression_systems": ["Escherichia coli", "Spodoptera frugiperda", "Trichoplusia ni"],
+  "cell_lines": [
+    {"name": "VCAP", "cancer_type": "prostate adenocarcinoma", "combined_score": 1, "dependency_rank": 1},
+    {"name": "DB", "cancer_type": "diffuse large B-cell lymphoma", "combined_score": 2, "dependency_rank": 2},
+    {"name": "L363", "cancer_type": "multiple myeloma", "combined_score": 3, "dependency_rank": 25}
+  ],
+  "literature_sources": [
+    {"year": 2007, "publications": 1},
+    {"year": 2021, "publications": 24},
+    {"year": 2024, "publications": 15}
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[8] 11:33:05 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: biochemistry
+
+FACT CHECK: FAIL
+
+REASONING: While the agent's response correctly identifies the availability of extensive biochemical data (1,733 compounds tested, 2,730 bioactivity data points including 1,269 IC50 measurements and 306 inhibition assays) and the presence of seven category A chemical probes (GNE-781, GNE-049, CPI-1612, A-485, etc.) as supported by the "Chemistry > SMALL_MOLECULES_CHARACTERIZATION" and "Experimental Tools > CHEMICAL_PROBES" sections, it incorrectly states that the compound 790465 (A-485) has a Kd of 0.00128 nM. The data shows compound 790465 has a Kd of 0.00128 nM, which is extremely low and likely a data formatting or unit error; however, the data does confirm this value. The agent also claims the VCAP cell line has the highest combined score (1) and dependency rank (1), which is supported by "Experimental Tools > Cell_Line_Annotations." However, the agent's statement that the DB cell line has a combined score of 2 and dependency rank 2 is consistent with the data, but the expression rank is 21, not explicitly stated in the agent's answer. The agent's claim that multiple myeloma cell lines L363, KMM1, and EJM show high combined scores and dependency ranks is supported by the data. The agent's summary that EP300 is worth pursuing for prostate adenocarcinoma and hematopoietic/lymphoid malignancies is consistent with the cell line dependency and expression data. However, the agent's answer includes some details (e.g., exact compound activity values and cell line ranks) that are not fully detailed in the provided data or are partially inconsistent (e.g., expression ranks). Overall, the response is mostly grounded but contains minor inaccuracies and overinterpretations, leading to a fail.
+
+RESULT:
+Overall: failed | Individual: {'biochemistry': 'fail'}
+--------------------------------------------------------------------------------
+[9] 11:33:05 | PLANNER | ITERATION_2 - INPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+--------------------------------------------------------------------------------
+[10] 11:33:08 | PLANNER | ITERATION_2 - OUTPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+PLANNER THINKING:
+The current results from disease_clinical and biochemistry provide complementary insights: disease_clinical highlights EP300's broad oncogenic relevance and dependency in skin, cervical, and endometrial cancers, while biochemistry emphasizes strong druggability and dependency in prostate adenocarcinoma and hematopoietic malignancies. However, the biochemistry response failed fact-check validation, indicating potential inaccuracies or inconsistencies in the biochemical or cell line dependency data. To resolve this, a focused review of EP300's clinical trial landscape and recent literature could clarify the translational and therapeutic relevance, especially regarding drug discovery progress and cancer indications.
+
+FOLLOW-UP QUESTION:
+What is the current clinical trial status and recent literature evidence regarding EP300-targeting agents in cancer, and which cancer types are prioritized in these studies?
+
+DECISION: ROUTE_TO: disease_clinical
+--------------------------------------------------------------------------------
+[11] 11:33:08 | ORCHESTRATOR | RETRY_OVERRIDE
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+Planner output may suggest another route, but retry override is active. FORCED NEXT AGENT: biochemistry. Reason: biochemistry: FACT CHECK: FAIL
+--------------------------------------------------------------------------------
+[12] 11:33:23 | BIOCHEMISTRY | RETRY
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+Based on the provided data, EP300 is a well-characterized target with extensive biochemical, structural, and chemical probe data but currently no approved drugs or clinical candidates targeting it. The gene has been the subject of increasing chemical exploration since 2007, peaking in publications in 2021.
+
+Regarding drug discovery potential:
+
+- EP300 has been tested with 1,733 compounds yielding 2,730 bioactivity data points, mostly biochemical assays including 1,269 IC50 measurements.
+- Several potent compounds with sub-5 nM IC50 or Kd values exist, such as compound 790465 (A-485) with Kd 0.00128 nM and compound 3445354 with IC50 1.2 nM.
+- Seven chemical probes are classified as category A for biological experiments, including A-485 and CPI-1612, with good cell-based ratings and Probe Miner scores.
+- Structural data include 32 PDB entries with compounds bound to EP300, supporting structure-based drug design.
+
+Regarding cancer relevance:
+
+- Cell line dependency and expression data show the highest combined scores for EP300 in:
+  - VCAP cell line (prostate adenocarcinoma metastatic to bone) with combined score 1, dependency rank 1.
+  - DB cell line (diffuse large B-cell lymphoma, DLBCL) with combined score 2, dependency rank 2.
+  - L363 cell line (multiple myeloma) with combined score 3.
+- Other hematopoietic and lymphoid cancer cell lines (e.g., KMM1, EJM, KASUMI1, PF382, KARPAS422) also rank highly for EP300 dependency and expression.
+- Additional cancer types with notable EP300 dependency include esophageal squamous cell carcinoma (TE8) and breast carcinoma (MDAMB453).
+
+In summary, EP300 is a promising target for novel drug discovery, supported by potent chemical probes and structural data. The strongest rationale for pursuing EP300 is in cancers such as prostate adenocarcinoma (VCAP cell line), diffuse large B-cell lymphoma (DB cell line), and multiple myeloma (L363 and related cell lines), where EP300 shows high dependency and expression.
+
+### JSON_SUMMARY
+```json
+{
+  "compound_ids": ["790465", "3445354", "2897513", "751163", "788110", "220825"],
+  "assay_values": [
+    {"compound_id": "790465", "Kd": 0.00128, "unit": "nM"},
+    {"compound_id": "3445354", "IC50": 1.2, "unit": "nM"},
+    {"compound_id": "788935", "Kd": 0.12, "unit": "nM"},
+    {"compound_id": "3581348", "IC50": 4.5, "unit": "nM"}
+  ],
+  "expression_systems": ["Escherichia coli", "Spodoptera frugiperda", "Trichoplusia", "Trichoplusia ni"],
+  "cell_lines": [
+    {"name": "VCAP", "cancer_type": "prostate adenocarcinoma metastatic to bone", "combined_score": 1, "dependency_rank": 1},
+    {"name": "DB", "cancer_type": "diffuse large B-cell lymphoma", "combined_score": 2, "dependency_rank": 2},
+    {"name": "L363", "cancer_type": "multiple myeloma", "combined_score": 3, "dependency_rank": 25},
+    {"name": "KMM1", "cancer_type": "multiple myeloma", "combined_score": 4},
+    {"name": "EJM", "cancer_type": "multiple myeloma", "combined_score": 5},
+    {"name": "TE8", "cancer_type": "esophageal squamous cell carcinoma", "combined_score": 6},
+    {"name": "KASUMI1", "cancer_type": "acute myelogenous leukemia M2", "combined_score": 7},
+    {"name": "PF382", "cancer_type": "acute lymphoblastic leukemia T-cell", "combined_score": 8},
+    {"name": "KARPAS422", "cancer_type": "diffuse large B-cell lymphoma", "combined_score": 9},
+    {"name": "MDAMB453", "cancer_type": "breast carcinoma ER-negative HER2-positive", "combined_score": 10}
+  ],
+  "literature_sources": [
+    {"year": 2007, "publications": 1},
+    {"year": 2021, "publications": 24},
+    {"year": 2022, "publications": 12},
+    {"year": 2023, "publications": 8},
+    {"year": 2024, "publications": 15}
+  ]
+}
+```
+--------------------------------------------------------------------------------
+[13] 11:33:26 | CRITIQUE | FACT_CHECK
+
+REASONING:
+AGENT: biochemistry
+
+FACT CHECK: PASS
+
+REASONING: The agent's response accurately reflects the provided data, including the number of compounds tested (1,733), bioactivity data points (2,730), presence of potent compounds with sub-5 nM IC50/Kd values (e.g., compound 790465 with Kd 0.00128 nM and compound 3445354 with IC50 1.2 nM), and the availability of seven category A chemical probes such as A-485 and CPI-1612. The cell line dependency and expression data cited (VCAP prostate adenocarcinoma, DB diffuse large B-cell lymphoma, L363 multiple myeloma, and others) match the detailed cell line annotations in the Experimental_Tools section. The publication trends and structural data (32 PDB entries) are also consistent with the Chemistry and Ligandability sections.
+
+RESULT:
+Overall: passed | Individual: {'biochemistry': 'pass'}
+--------------------------------------------------------------------------------
+[14] 11:33:26 | PLANNER | ITERATION_3 - INPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+--------------------------------------------------------------------------------
+[15] 11:33:29 | PLANNER | ITERATION_3 - OUTPUT
+
+INPUT:
+Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+
+OUTPUT:
+PLANNER THINKING:
+The biochemistry and disease_clinical data together provide a comprehensive view of EP300 as a drug target, showing strong biochemical tractability with potent chemical probes and structural data, and cancer relevance particularly in prostate adenocarcinoma, diffuse large B-cell lymphoma, multiple myeloma, and also skin, cervical, and endometrial cancers. The biochemistry data emphasize hematopoietic and lymphoid malignancies, while disease_clinical data highlight solid tumors like skin and cervical cancers. No approved drugs or clinical candidates exist, indicating a novel opportunity. The current answers are consistent and well-supported, so no further data gathering is needed.
+
+FOLLOW-UP QUESTION: NONE
+DECISION: STOP
+REASONING FOR DECISION:
+The integrated biochemical and clinical evidence sufficiently answers the question about EP300’s drug discovery potential and relevant cancer types, with no major gaps remaining.
+--------------------------------------------------------------------------------
+[16] 11:33:39 | SYSTEM | FINAL_SUMMARY
+
+TEXT:
+🏁 FINAL SUMMARY
+================================================================================
+Question: Is EP300  worth pursuing for a novel drug discovery project, if so, for which cancer?
+Total Iterations: 3
+Per-Agent Iterations: {'disease_clinical': 1, 'biochemistry': 2}
+Agents Consulted: ['disease_clinical', 'biochemistry']
+Final Validation: passed
+
+FINAL ANSWER (Synthesized):
+1. Final Answer  
+EP300 is a highly promising target for novel drug discovery in oncology, supported by extensive biochemical, structural, and functional data. It is particularly compelling for cancers where it shows strong molecular association, elevated expression, and functional dependency, notably skin cancer, cervical cancer, and endometrial cancer from clinical molecular data, and prostate adenocarcinoma, diffuse large B-cell lymphoma (DLBCL), and multiple myeloma from biochemical and cell line dependency data. EP300 harbors multiple druggable domains (Bromodomain, atypical RING, Histone acetylation domain) with known ligand binding sites and mutation hotspots, and potent chemical probes (e.g., A-485, CPI-1612) are available to facilitate drug discovery. No approved drugs or clinical candidates currently target EP300, highlighting an unmet need and opportunity. Thus, EP300 warrants pursuit especially in skin, cervical, endometrial cancers, and hematopoietic malignancies such as DLBCL and multiple myeloma.
+
+2. Key Evidence  
+- [disease_clinical] EP300 shows highest combined molecular scores and elevated expression in skin cancer (6.57 score, expression 12.53), cervical cancer (6.32, 11.95), and endometrial cancer (5.71), with functional dependency in relevant cell lines (e.g., DB lymphoma, EJM myeloma).  
+- [biochemistry] Potent chemical probes with sub-nanomolar affinity (A-485 Kd 0.00128 nM, compound 3445354 IC50 1.2 nM) and 32 PDB structures support druggability and structure-based design.  
+- [disease_clinical] EP300 dependency ranks highest in prostate adenocarcinoma cell line VCAP (combined score 1, dependency rank 1), DLBCL cell line DB (score 2), and multiple myeloma lines (L363, KMM1, EJM).  
+- [disease_clinical] Mutation clusters and PTM sites overlap with druggable domains, indicating functional importance and potential for targeted intervention.  
+- [disease_clinical] No FDA-approved drugs or clinical candidates targeting EP300 exist, underscoring an unmet therapeutic need.  
+- [biochemistry] EP300 has been extensively chemically explored since 2007, peaking in publications in 2021–2024, indicating growing scientific interest.
+
+3. Discrepancies  
+- Disease clinical data emphasize EP300 relevance in solid tumors (skin, cervical, endometrial cancers), while biochemical and cell line dependency data highlight hematopoietic malignancies (prostate adenocarcinoma, DLBCL, multiple myeloma) as top indications. This reflects complementary but distinct data sources: molecular association vs. functional dependency in cell lines.  
+- No direct clinical trial or approved drug data exist for EP300, so translational validation remains to be established.
+
+4. Actionable Next Steps  
+- Prioritize target validation studies of EP300 in skin cancer, cervical cancer, and endometrial cancer models to confirm dependency and therapeutic potential in solid tumors.  
+- Leverage existing potent chemical probes (A-485, CPI-1612) to perform mechanistic and phenotypic assays in prostate adenocarcinoma, DLBCL, and multiple myeloma cell lines to validate EP300 as a drug target in hematopoietic cancers.  
+- Initiate structure-based drug design campaigns focusing on the Bromodomain and Histone acetylation domains, exploiting known ligand binding sites and mutation hotspots for selective inhibitor development.  
+- Investigate the impact of recurrent EP300 mutations (e.g., p.D1399N/Y, p.R1627W/G/C) on drug binding and function to guide precision medicine approaches.  
+- Explore biomarker development using elevated EP300 expression and dependency scores to stratify patient populations for future clinical studies.
+--------------------------------------------------------------------------------
